@@ -1,7 +1,7 @@
 {
   "name": "M6's IPA Source",
   "identifier": "wtf.m6.ipa-source",
-  "iconURL": "https://ipa.m6.rs/assets/icon.png",
+  "iconURL": "https://ipa.m6.rs/assets/icon.png?v=2",
   "website": "https://ipa.m6.rs/",
   "apps": [
     {

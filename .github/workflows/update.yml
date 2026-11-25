@@ -43,6 +43,7 @@ jobs:
         run: |
           install -D -m 644 source.json _site/source.json
           install -m 644 index.html _site/index.html
+          install -m 644 assets/favicon.ico _site/favicon.ico
           cp -R assets _site/assets
 
       - name: Upload source for Pages

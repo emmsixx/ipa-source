@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://altdirect.app/?url=https%3A%2F%2Fipa.m6.rs%2Fsource.json&amp;r=feather">
-    <img src="https://img.shields.io/badge/Add%20to%20Feather-0C7C63?style=for-the-badge" alt="Add to Feather">
+    <img src="https://img.shields.io/badge/Add%20to%20Feather-262626?style=for-the-badge" alt="Add to Feather">
   </a>
 </p>
 
