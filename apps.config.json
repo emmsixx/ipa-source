@@ -27,11 +27,12 @@
     },
     {
       "name": "Stremio",
-      "sourceURL": "https://raw.githubusercontent.com/gorlev/stremio-altstore/main/stremio-ios.json",
+      "host": "stremio",
+      "sourceURL": "https://dl.strem.io/apple/altstore/source.json",
       "versionLimit": 1,
       "bundleIdentifier": "com.stremio.pal",
       "developerName": "Stremio",
-      "iconURL": "https://gorlev.github.io/stremio-altstore/stremio-icon-512.png",
+      "iconURL": "https://www.stremio.com/website/stremio-purple-small.png",
       "localizedDescription": "Media player for movies, series, and live TV on iPhone and iPad."
     },
     {

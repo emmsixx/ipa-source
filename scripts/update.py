@@ -2,9 +2,10 @@
 """Refresh the Feather source with release metadata from the configured hosts."""
 
 import argparse
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime
-from http.client import HTTPException
+from http.client import HTTPException, HTTPSConnection
 import json
 import logging
 import os
@@ -206,7 +207,39 @@ def get_source_versions(app):
     return latest_versions(candidates)
 
 
+def get_stremio_versions(app):
+    versions = get_source_versions(app)
+    if not versions:
+        return []
+
+    latest = versions[0]
+    version = latest["version"]
+    build = require_text(latest, "buildVersion")
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", version) or not re.fullmatch(r"[0-9]+", build):
+        raise ValueError("unexpected Stremio version or build number")
+
+    # The official listing links to PAL manifests. Stremio hosts the plain iOS IPA alongside them.
+    host = "dl.strem.io"
+    path = f"/apple/{version}b{build}/ios/stremio_iOS.ipa"
+    with closing(HTTPSConnection(host, timeout=30)) as connection:
+        connection.request("HEAD", path)
+        with connection.getresponse() as response:
+            if response.status != 200:
+                raise ValueError(f"Stremio iOS IPA returned HTTP {response.status}")
+            if response.headers.get_content_type() not in {
+                "application/octet-stream", "binary/octet-stream", "application/zip", "application/x-itunes-ipa"
+            }:
+                raise ValueError("Stremio iOS download did not return an IPA content type")
+            size = int(response.getheader("Content-Length", "0"))
+            if size <= 0:
+                raise ValueError("Stremio iOS IPA size is unavailable")
+
+    return [{**latest, "downloadURL": f"https://{host}{path}", "size": size}]
+
+
 def get_versions(app):
+    if app.get("host") == "stremio":
+        return get_stremio_versions(app)
     if "sourceURL" in app:
         return get_source_versions(app)
     host_name = require_text(app, "host")
