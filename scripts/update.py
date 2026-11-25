@@ -148,7 +148,7 @@ def get_versions(app):
     if host is None:
         raise ValueError(f"unsupported release host {host_name!r}")
     repo = require_text(app, "repo")
-    if not re.fullmatch(r"[A-Za-z0-9_][\w.-]*/[A-Za-z0-9_][\w.-]*", repo, re.ASCII):
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo, re.ASCII) or {".", ".."}.intersection(repo.split("/")):
         raise ValueError("repo must be in owner/repo format")
     pattern = re.compile(require_text(app, "assetPattern"), re.IGNORECASE)
     candidates = []
@@ -232,7 +232,7 @@ def update():
         if not versions:
             versions = cached.get((name, metadata["bundleIdentifier"]))
             if not versions:
-                logging.warning("%s: no usable releases or cached versions; skipping app", name)
+                logging.warning("%s: skipping app because it has no usable releases or cached versions", name)
                 continue
             logging.warning("%s: keeping previously published versions", name)
 

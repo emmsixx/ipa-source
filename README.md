@@ -29,7 +29,7 @@ Add an object to the `apps` array in [`apps.config.json`](apps.config.json). Set
 
 Commit the config to the default branch. In GitHub, open **Actions → Update IPA source → Run workflow**, or wait for the next six-hour refresh. Drafts are skipped, prereleases are included, and the five newest matching versions are kept by publication date. If a fetch fails or returns zero usable releases, the updater keeps that app's previously published versions when available.
 
-To regenerate and validate locally with Python 3.11 or newer, run:
+Run these commands locally with Python 3.11 or newer to regenerate and validate the feed.
 
 ```sh
 python3 scripts/update.py
