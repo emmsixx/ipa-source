@@ -4,51 +4,111 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="M6’s personal iOS app source for Feather.">
+  <meta name="theme-color" content="#0a0a0a">
   <title>M6’s IPA Source</title>
   <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
   <style>
     @font-face {
-      font-family: "National Park";
-      src: url("./assets/national-park-latin.woff2") format("woff2");
-      font-weight: 400 700;
+      font-family: "Instrument Serif";
+      src: url("./assets/instrument-serif-latin.woff2") format("woff2");
+      font-weight: 400;
       font-display: swap;
     }
 
     :root {
       color-scheme: dark;
-      --background: #111d17;
-      --ink: #eaf5ed;
-      --muted: #adc6b7;
-      --rule: #354a3e;
-      --accent: #8ce8b7;
-      --accent-hover: #aef4cc;
-      --button-ink: #10271b;
-      --hover: #22392c;
-      font-family: "National Park", "Avenir Next", sans-serif;
+      --background: #080808;
+      --ink: #f5f5f5;
+      --muted: #b3b3b3;
+      --rule: #2c2c2c;
+      --accent: #dfdfdf;
+      --accent-hover: #fff;
+      --button-ink: #0a0a0a;
+      --hover: #1d1d1d;
+      --display: "Instrument Serif", Georgia, serif;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       background: var(--background);
       color: var(--ink);
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle, #ffffff09 .75px, transparent 1px) 0 0 / 32px 32px,
+        radial-gradient(ellipse at 50% 25%, #101010, var(--background) 65%, #050505);
+    }
     a { color: var(--accent); text-underline-offset: .2em; }
     a:hover { color: var(--accent-hover); }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     ::selection { color: var(--ink); background: var(--hover); }
 
-    main {
-      width: min(36rem, calc(100% - 2.5rem));
-      margin: clamp(2.5rem, 9vh, 6.5rem) auto 3rem;
+    .sky {
+      position: absolute;
+      inset: 0 0 auto;
+      height: min(65vh, 35rem);
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 16% 39%, #ffffff4d 1px, transparent 1.75px),
+        radial-gradient(circle at 35% 18%, #ffffff40 1px, transparent 1.7px),
+        radial-gradient(circle at 68% 58%, #ffffff33 1px, transparent 1.5px),
+        radial-gradient(circle at 86% 24%, #ffffff4d 1px, transparent 1.85px);
     }
 
-    .mark { display: block; margin-bottom: 1.25rem; border-radius: .65rem; }
+    .sky span {
+      position: absolute;
+      width: .85rem;
+      aspect-ratio: 1;
+      background: radial-gradient(circle, #ffffff9c, #ffffff20 42%, transparent 70%);
+      clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+    }
+
+    .sky span:nth-child(1) { top: 26%; left: 13%; }
+    .sky span:nth-child(2) { top: 15%; left: 73%; width: .6rem; }
+    .sky span:nth-child(3) { top: 63%; left: 88%; width: .72rem; }
+
+    main {
+      position: relative;
+      width: min(36rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: clamp(2.5rem, 7vh, 5rem) 0 3rem;
+    }
+
+    header { text-align: center; }
+
+    .emblem {
+      position: relative;
+      isolation: isolate;
+      display: block;
+      width: clamp(10rem, 46vw, 19rem);
+      margin: 0 auto clamp(1rem, 3vh, 1.8rem);
+    }
+
+    .emblem::before,
+    .emblem::after {
+      position: absolute;
+      z-index: -1;
+      inset: 28% -9% 14%;
+      border: 1px solid #ffffff13;
+      border-radius: 50%;
+      transform: rotate(-11deg);
+      content: "";
+    }
+
+    .emblem::after {
+      inset: 34% 0 19%;
+      border-color: #ffffff0d;
+    }
+
+    .mark { display: block; width: 100%; height: auto; }
     h1, h2, p { margin: 0; }
 
     h1 {
-      font-size: clamp(2.125rem, 7vw, 3.5rem);
-      font-weight: 650;
-      line-height: 1.05;
-      letter-spacing: -.04em;
+      font: 400 clamp(2.55rem, 8vw, 4.65rem)/1 var(--display);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      text-wrap: balance;
     }
 
     .intro {
@@ -60,6 +120,7 @@
     .actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: .65rem;
       margin-top: 1.5rem;
     }
@@ -71,7 +132,7 @@
       min-height: 2.75rem;
       padding: .5rem .9rem;
       border: 1px solid transparent;
-      border-radius: .55rem;
+      border-radius: .25rem;
       font: inherit;
       font-size: .9rem;
       font-weight: 600;
@@ -105,7 +166,12 @@
     .copy-status { color: var(--muted); font-size: .85rem; margin-top: .35rem; }
     .copy-status:empty { display: none; }
     section { margin-top: clamp(2rem, 7vh, 3.4rem); }
-    h2 { font-size: 1.125rem; margin-bottom: .65rem; }
+    h2 {
+      margin-bottom: .65rem;
+      font: 400 1.65rem/1.2 var(--display);
+      letter-spacing: .075em;
+      text-transform: uppercase;
+    }
 
     .app-list {
       padding: 0;
@@ -131,10 +197,10 @@
       height: 3rem;
       border-radius: .7rem;
       object-fit: contain;
-      background: #263d34;
+      background: var(--hover);
     }
 
-    .app-list strong { font-size: .95rem; font-weight: 650; }
+    .app-list strong { font-size: .95rem; font-weight: 600; }
     .app-list p, .app-status { color: var(--muted); font-size: .875rem; line-height: 1.45; }
     .app-list p { margin-top: .1rem; }
     .app-status { padding: .55rem 0; }
@@ -154,9 +220,13 @@
   </style>
 </head>
 <body>
+  <div class="sky" aria-hidden="true"><span></span><span></span><span></span></div>
   <main>
     <header>
-      <img class="mark" src="./assets/icon.png" alt="" width="52" height="52">
+      <picture class="emblem">
+        <source srcset="./assets/m6-mark.webp" type="image/webp">
+        <img class="mark" src="./assets/m6-mark.svg" alt="" width="720" height="524">
+      </picture>
       <h1>M6’s IPA Source</h1>
       <p class="intro">A personal iOS app source for Feather.</p>
       <div class="actions">
