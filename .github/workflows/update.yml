@@ -40,7 +40,10 @@ jobs:
 
       # Branch builds ignore commits pushed using GITHUB_TOKEN.
       - name: Prepare publishing directory
-        run: install -D -m 644 source.json _site/source.json
+        run: |
+          install -D -m 644 source.json _site/source.json
+          install -m 644 index.html _site/index.html
+          cp -R assets _site/assets
 
       - name: Upload source for Pages
         uses: actions/upload-pages-artifact@v5

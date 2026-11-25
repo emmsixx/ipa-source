@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/icon.svg" width="84" height="84" alt="">
+  <img src="assets/icon.png" width="84" height="84" alt="">
 </p>
 
 <h1 align="center">M6’s IPA Source</h1>
 
-<p align="center">A personal Feather source that refreshes every six hours.</p>
+<p align="center"><a href="https://ipa.m6.rs/">Browse the source</a> · Refreshes every six hours</p>
 
 <p align="center">
   <a href="https://altdirect.app/?url=https%3A%2F%2Fipa.m6.rs%2Fsource.json&amp;r=feather">
@@ -21,7 +21,7 @@
 | <img src="https://raw.githubusercontent.com/ra1ncord/rain/main/src/assets/rain.png" width="24" alt=""> **[Rain](https://github.com/ra1ncord/RainTweak/releases)** | Discord with the Rain tweak |
 | <img src="https://raw.githubusercontent.com/C0C0B01/Kettu/main/src/assets/icons/kettu.png" width="24" alt=""> **[Kettu](https://github.com/C0C0B01/KettuTweak/releases)** | Discord with the Kettu tweak |
 | <img src="https://www.stremio.com/website/stremio-purple-small.png" width="24" alt=""> **[Stremio](https://www.stremio.com/downloads)** | Media player for iPhone and iPad |
-| <img src="https://raw.githubusercontent.com/itzzace/ytkace/main/SafariExtension/Resources/images/icon-128.png" width="24" alt=""> **[YTKACE](https://github.com/itzzace/ytkace)** | YouTube with SponsorBlock and background playback · iOS 17+ |
+| <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3c/40/e9/3c40e960-3fc8-beba-ad9a-b71ac5c9e59d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg" width="24" alt=""> **[YTKACE](https://github.com/itzzace/ytkace)** | YouTube with SponsorBlock and background playback · iOS 17+ |
 
 Rain and Kettu share Discord’s bundle ID. Change one in Feather when signing to install both. AltStore Classic requires unique bundle IDs in a source.
 

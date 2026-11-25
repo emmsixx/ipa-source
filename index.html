@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="M6’s personal iOS app source for Feather.">
+  <title>M6’s IPA Source</title>
+  <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+  <style>
+    @font-face {
+      font-family: "National Park";
+      src: url("./assets/national-park-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      --background: #111d17;
+      --ink: #eaf5ed;
+      --muted: #adc6b7;
+      --rule: #354a3e;
+      --accent: #8ce8b7;
+      --accent-hover: #aef4cc;
+      --button-ink: #10271b;
+      --hover: #22392c;
+      font-family: "National Park", "Avenir Next", sans-serif;
+      background: var(--background);
+      color: var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    ::selection { color: var(--ink); background: var(--hover); }
+
+    main {
+      width: min(36rem, calc(100% - 2.5rem));
+      margin: clamp(2.5rem, 9vh, 6.5rem) auto 3rem;
+    }
+
+    .mark { display: block; margin-bottom: 1.25rem; border-radius: .65rem; }
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(2.125rem, 7vw, 3.5rem);
+      font-weight: 650;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+    }
+
+    .intro {
+      margin-top: .6rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-top: 1.5rem;
+    }
+
+    .actions :is(a, button) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: .5rem .9rem;
+      border: 1px solid transparent;
+      border-radius: .55rem;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .actions .add {
+      background: var(--accent);
+      color: var(--button-ink);
+    }
+
+    .actions .add:hover { background: var(--accent-hover); }
+
+    .actions button {
+      border-color: var(--rule);
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .actions button:hover { background: var(--hover); }
+    .actions button[hidden] { display: none; }
+
+    .source-url {
+      display: inline-block;
+      margin-top: .85rem;
+      font: .85rem/1.5 ui-monospace, monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .copy-status { color: var(--muted); font-size: .85rem; margin-top: .35rem; }
+    .copy-status:empty { display: none; }
+    section { margin-top: clamp(2rem, 7vh, 3.4rem); }
+    h2 { font-size: 1.125rem; margin-bottom: .65rem; }
+
+    .app-list {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .app-list li {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .8rem;
+      min-height: 4.65rem;
+      padding: .7rem 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .app-list li:last-child { border-bottom: 1px solid var(--rule); }
+
+    .app-list img {
+      display: block;
+      width: 3rem;
+      height: 3rem;
+      border-radius: .7rem;
+      object-fit: contain;
+      background: #263d34;
+    }
+
+    .app-list strong { font-size: .95rem; font-weight: 650; }
+    .app-list p, .app-status { color: var(--muted); font-size: .875rem; line-height: 1.45; }
+    .app-list p { margin-top: .1rem; }
+    .app-status { padding: .55rem 0; }
+
+    .version {
+      color: var(--muted);
+      font: .8rem/1.35 ui-monospace, monospace;
+      text-align: right;
+      max-width: 12ch;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 25rem) {
+      .app-list li { gap: .6rem; }
+      .version { max-width: 8ch; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img class="mark" src="./assets/icon.png" alt="" width="52" height="52">
+      <h1>M6’s IPA Source</h1>
+      <p class="intro">A personal iOS app source for Feather.</p>
+      <div class="actions">
+        <a class="add" href="feather://source/https://ipa.m6.rs/source.json">Add to Feather</a>
+        <button id="copy-url" type="button" hidden>Copy source URL</button>
+      </div>
+      <a class="source-url" id="source-url" href="https://ipa.m6.rs/source.json">https://ipa.m6.rs/source.json</a>
+      <p class="copy-status" id="copy-status" role="status"></p>
+    </header>
+
+    <section aria-labelledby="apps-heading">
+      <h2 id="apps-heading">Apps</h2>
+      <p class="app-status" id="app-status" role="status" hidden>Loading apps…</p>
+      <ul class="app-list" id="app-list" role="list"></ul>
+      <noscript>
+        <p class="app-status">Open the source JSON above to see the app list.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <script type="module">
+    const sourceLink = document.querySelector("#source-url");
+    const copyButton = document.querySelector("#copy-url");
+    const copyStatus = document.querySelector("#copy-status");
+    const appStatus = document.querySelector("#app-status");
+    const appList = document.querySelector("#app-list");
+
+    copyButton.hidden = !navigator.clipboard;
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(sourceLink.href);
+        copyStatus.textContent = "Source URL copied.";
+      } catch {
+        copyStatus.textContent = "Touch and hold or select the URL to copy it.";
+      }
+    });
+
+    function appRow(app) {
+      const row = document.createElement("li");
+      const icon = document.createElement("img");
+      const details = document.createElement("div");
+      const name = document.createElement("strong");
+      const description = document.createElement("p");
+      const version = document.createElement("span");
+
+      icon.alt = "";
+      icon.width = 48;
+      icon.height = 48;
+      icon.src = app.iconURL || "./assets/icon.png";
+      icon.addEventListener("error", () => { icon.src = "./assets/icon.png"; }, { once: true });
+      name.textContent = app.name;
+      description.textContent = app.localizedDescription;
+      version.className = "version";
+      version.textContent = app.versions[0]?.version ?? "";
+
+      details.append(name, description);
+      row.append(icon, details, version);
+      return row;
+    }
+
+    appStatus.hidden = false;
+    try {
+      const response = await fetch("./source.json");
+      if (!response.ok) throw new Error("Source unavailable");
+      const { apps } = await response.json();
+      appList.replaceChildren(...apps.map(appRow));
+      appStatus.textContent = apps.length ? "" : "No apps are available.";
+      appStatus.hidden = apps.length > 0;
+    } catch {
+      appStatus.textContent = "Couldn’t load the apps. Try opening the source JSON above.";
+    }
+  </script>
+</body>
+</html>

@@ -1,7 +1,8 @@
 {
   "name": "M6's IPA Source",
   "identifier": "wtf.m6.ipa-source",
-  "website": "https://github.com/emmsixx/ipa-source",
+  "iconURL": "https://ipa.m6.rs/assets/icon.png",
+  "website": "https://ipa.m6.rs/",
   "apps": [
     {
       "name": "Rain",
@@ -83,7 +84,7 @@
       "name": "YTKACE",
       "bundleIdentifier": "com.google.ios.youtube",
       "developerName": "itzzace",
-      "iconURL": "https://raw.githubusercontent.com/itzzace/ytkace/main/SafariExtension/Resources/images/icon-128.png",
+      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3c/40/e9/3c40e960-3fc8-beba-ad9a-b71ac5c9e59d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg",
       "localizedDescription": "YouTube with background playback, SponsorBlock, and customizable controls. Requires iOS 17 or newer.",
       "versions": [
         {
