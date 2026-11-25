@@ -72,42 +72,6 @@
           "localizedDescription": "Features\n\n- Redesigned toast notifications with adaptive layouts and Liquid Glass styling on supported systems.\n- Added dismissible toast cards with swipe gestures and stacked notifications.\n- Added in-app notifications and modals with artwork and action buttons.\n\nFixes\n\n- Dialogs now appear one at a time, preventing announcements, profile selection, subtitle prompts and add-on confirmations from conflicting.\n- Preserved rounded-button styling on Mac, including Liquid Glass effects on supported versions and custom backgrounds on macOS 12.",
           "buildVersion": "28",
           "minOSVersion": "15.0"
-        },
-        {
-          "version": "2.1.2",
-          "date": "2026-11-17T00:00:00Z",
-          "downloadURL": "https://dl.strem.io/apple/2.1.2b27/ios/stremio_iOS.ipa",
-          "size": 88256855,
-          "localizedDescription": "New\n\n- Added an option in Appearance settings to show titles below catalog posters.\n- Play HTTP, HTTPS and magnet links directly by pasting them into Search.\n- Added an experimental version streaming server which was rewritten in rust, available in Advanced settings and requiring an app restart.\n- Added Native Player as an external player, with playback progress syncing back to Stremio.\n\nFixes\n\n- Fixed title-preview action buttons when using the app as a guest.\n- Torrent status now shows peer counts and download speed even when a stream has no file index.\n- Clarified warnings explaining why software decoding is being used (interlaced videos).",
-          "buildVersion": "27",
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "2.1.1",
-          "date": "2026-10-31T00:00:00Z",
-          "downloadURL": "https://dl.strem.io/apple/2.1.1b25/ios/stremio_iOS.ipa",
-          "size": 84752072,
-          "localizedDescription": "New\n\n- Playback speed is now remembered separately for each stream.\n- Selected audio and subtitle tracks are remembered for each stream, including when subtitles are turned off.\n- Subtitle delay is remembered for each stream, and Live Sync changes apply immediately.\n- External subtitles can now be moved vertically with a position control.\n\nRedesigned\n\n- Add-on cards on iOS and macOS now have a cleaner layout with clearer actions.\n- The add-on installation flow now opens as a content-sized sheet with an improved layout and clearer trust information.\n\nImprovements\n\n- Infuse playback progress now syncs back to Stremio.\n- Player controls better respect safe areas, camera regions and different screen layouts.\n- Subtitles no longer overlap playback buttons.\n- Torrent status no longer conflicts with the title, while loading statistics remain correctly positioned.\n\nFixes\n\n- Fixed the player hanging when opened on iOS 15.\n- Fixed the play button remaining hidden after seeking.\n- The F key now toggles fullscreen on Mac.\n- Fixed ASS subtitles not rendering correctly in KSPlayer.\n- Fixed player filter and dropdown buttons sometimes ignoring taps.\n- Fixed title-preview actions being compressed and removed unnecessary spacing when filters are hidden.\n- Fixed add-ons showing an incorrect protected warning after being uninstalled.\n- Fixed loading torrent statistics appearing in the wrong position.\n- Fixed profile PIN errors disappearing too quickly; the error now remains until the next input.\n- Capitalized add-on types when a translation is unavailable.",
-          "buildVersion": "25",
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "2.1.0",
-          "date": "2026-10-21T00:00:00Z",
-          "downloadURL": "https://dl.strem.io/apple/2.1.0b24/ios/stremio_iOS.ipa",
-          "size": 84705521,
-          "localizedDescription": "New\n\n- Calendar with month navigation and a daily agenda of upcoming episodes.\n- Discover previews: tap a title to see its details inline, with trailer, library, watched and rating actions, without leaving Discover.\n- Add-ons that receive your watch activity now show a warning and ask you to confirm before you install them.\n- Support for foldable iPhones, with adaptive layouts for playback, login, account, profile picker and stream lists that keep content clear of the camera area.\n- Hover, focus and press feedback on posters.\n\nRedesigned\n\n- Settings: grouped by task, with dedicated pages and adaptive sidebar navigation.\n- Title details: richer metadata, new action buttons, artwork that fades into the background and a consistent info line for episodes.\n- Player controls on iOS and macOS, with adaptive layouts, glass styling and refreshed Next Episode and Skip Intro popups.\n- Subtitle menu: picking a language now selects its first subtitle automatically.\n- Subtitle Live Sync (Supporters): cue search, applied delay and cue timing details.\n- Profile picker (Supporters) on iOS.\n- Native menus replace the custom dropdown sheets on iOS and macOS.\n- Poster sizes and loading placeholders now match across all catalogs.\n- Updated add-ons icon in the navigation bar and profile menu.\n\nImprovements\n\n- Discover shows every filter a catalog supports, sizes its filter bar to fit and shows an error when a page fails to load.\n- Discover shows a loading indicator while more titles load and keeps your focus in place.\n- Stream lists tell apart several configured copies of the same add-on.\n- Library keeps its state when you switch tabs and shows a loading state until it's ready.\n- Downloads: better retries and HTTP error handling. Resuming works correctly after a cancel, and storage cleanup only touches downloads.\n- Settings stays in sync with the app: external player choices, Low Data Mode status and stream filter presets.\n- Settings shows subtitle opacity as a percentage, rows show the…",
-          "buildVersion": "24",
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "2.0.8",
-          "date": "2026-09-10T00:00:00Z",
-          "downloadURL": "https://dl.strem.io/apple/2.0.8b23/ios/stremio_iOS.ipa",
-          "size": 78506200,
-          "localizedDescription": "feat: Added P2P/torrent downloads with improved persistence and restoration.\nfeat: Added download exporting and sharing with external apps.\nfeat: Added quick access to Downloads from the profile picker.\nfeat: Added live torrent statistics for peers, download speed, and completion.\nfeat: Added vertical swipe controls for brightness and volume.\nfeat: Added visual feedback for double-tap seeking.\nfeat: Added support for Gravatar profile pictures.\nfeat: Added Cinemeta configuration for eligible profiles.\nfeat: Added streaming server cache size and torrent performance settings.\nfeat: Added warnings when system configuration may limit download functionality.\nfix: Fixed tap-to-open and pause actions in Download Live Activities on iOS 17.0 and 17.1.\nfix: Continue Watching now starts playback directly at the saved position instead of seeking twice.\nfix: Fixed automatic subtitle selection and ensured subtitles refresh correctly when switching episodes.\nfix: Fixed a KSPlayer crash when leaving playback on iOS 15 and macOS 12.\nfix: Fixed the bottom navigation bar remaining visible on iOS 17 and earlier.\nfix: Fixed playback when opening videos from Downloads or deep links.\nfix: Improved player startup and local streaming server reliability.\nfix: Improved Picture in Picture compatibility on macOS 27.\n\nWith the release of iOS 27 and Xcode 27, support for macOS 11 and iOS 14 or earlier is no longer possible. iOS 15 and macOS 12 will become the minimum supported versions when support for iPhone Duo begins.",
-          "buildVersion": "23",
-          "minOSVersion": "13.0"
         }
       ],
       "appPermissions": {

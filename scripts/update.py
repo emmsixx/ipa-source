@@ -274,6 +274,9 @@ def update():
     for index, app in enumerate(config["apps"], start=1):
         try:
             metadata = app_metadata(app)
+            version_limit = app.get("versionLimit", VERSION_LIMIT)
+            if type(version_limit) is not int or not 1 <= version_limit <= VERSION_LIMIT:
+                raise ValueError(f"versionLimit must be an integer from 1 to {VERSION_LIMIT}")
         except ValueError as error:
             logging.warning("Skipping app config entry %d: %s", index, error)
             continue
@@ -291,6 +294,7 @@ def update():
                 continue
             logging.warning("%s: keeping previously published versions", name)
 
+        versions = versions[:version_limit]
         logging.info("%s: %d version(s), latest %s", name, len(versions), versions[0]["version"])
         apps.append({**metadata, "versions": versions, "appPermissions": APP_PERMISSIONS})
 
