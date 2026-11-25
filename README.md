@@ -7,12 +7,12 @@
 <p align="center">A personal Feather source that refreshes every six hours.</p>
 
 <p align="center">
-  <a href="https://altdirect.app/?url=https%3A%2F%2Femmsixx.github.io%2Fipa-source%2Fsource.json&amp;r=feather">
+  <a href="https://altdirect.app/?url=https%3A%2F%2Fipa.m6.rs%2Fsource.json&amp;r=feather">
     <img src="https://img.shields.io/badge/Add%20to%20Feather-0C7C63?style=for-the-badge" alt="Add to Feather">
   </a>
 </p>
 
-<p align="center">Or paste <code>https://emmsixx.github.io/ipa-source/source.json</code> into <strong>Sources → +</strong> in Feather.</p>
+<p align="center">Or paste <code>https://ipa.m6.rs/source.json</code> into <strong>Sources → +</strong> in Feather.</p>
 
 ## Apps
 
