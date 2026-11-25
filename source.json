@@ -127,6 +127,54 @@
         "entitlements": [],
         "privacy": {}
       }
+    },
+    {
+      "name": "osu!lazer",
+      "bundleIdentifier": "sh.ppy.osulazer",
+      "developerName": "ppy",
+      "iconURL": "https://osu.ppy.sh/images/favicon/apple-touch-icon.png",
+      "localizedDescription": "Open-source rhythm game for iPhone and iPad.",
+      "versions": [
+        {
+          "version": "2026.1117.0-lazer",
+          "date": "2026-11-17T08:51:12Z",
+          "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1117.0-lazer/osu.iOS.ipa",
+          "size": 269016022,
+          "localizedDescription": "## What's Changed\r\n* Move matchmaking pool fetching to `QueueController` by @LiquidPL in https://github.com/ppy/osu/pull/39189\r\n* Add store component for ranked play division data by @LiquidPL in https://github.com/ppy/osu/pull/39163\r\n* Update framework by @peppy in https://github.com/ppy/osu/pull/39210\r\n* Copy user setting for effect volume to hitsound volume by @peppy in https://github.com/ppy/osu/pull/39208\r\n\r\n\r\n**Full Changelog**: https://github.com/ppy/osu/compare/2026.1115.0-lazer...2026.1117.0-lazer"
+        },
+        {
+          "version": "2026.1115.0-lazer",
+          "date": "2026-11-15T11:27:22Z",
+          "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1115.0-lazer/osu.iOS.ipa",
+          "size": 269007098,
+          "localizedDescription": "## What's Changed\r\n* Fix radians/degrees mismatch in static storyboard rotation commands decode and encode by @logisticalissue in https://github.com/ppy/osu/pull/38877\r\n* Prevent `/watch` command from spectating the local user by @LiquidPL in https://github.com/ppy/osu/pull/38870\r\n* Fix `ConfirmExitDialog` localisation by @diquoks in https://github.com/ppy/osu/pull/38858\r\n* fix InspectCode scripts after nvika removal by @wakka810 in https://github.com/ppy/osu/pull/38857\r\n* Fix transform scale when key is pressed on legacy counter by @tsunyoku in https://github.com/ppy/osu/pull/38865\r\n* Avoid Velopack restart for package managed installs by @wakka810 in https://github.com/ppy/osu/pull/38856\r\n* Allow searching settings by hint text by @Joehuu in https://github.com/ppy/osu/pull/38881\r\n* Encode all colours from beatmap skin into the `.osu` by @bdach in https://github.com/ppy/osu/pull/38828\r\n* Update SFX for the final results screen of ranked play by @nekodex in https://github.com/ppy/osu/pull/38850\r\n* Fix storyboard loops being shifted on saves due to relative time in encoder by @logisticalissue in https://github.com/ppy/osu/pull/38895\r\n* Add \"notifications\" as a search term for alerts and privacy section by @Joehuu in https://github.com/ppy/osu/pull/38892\r\n* Add `Opacity` setting to `SkinnableSprite` by @stanriders in https://github.com/ppy/osu/pull/38821\r\n* Clamp object positions to [0, 512] during parsing by @bdach in https://github.com/ppy/osu/pull/38844\r\n* Allow uploading screenshots using Shift + F12 by @LiquidPL in https://github.com/ppy/osu/pull/36133\r\n* Adjust `LegacyKeyCounterDisplay` sprites alignment to match stable by @unststable81 in https://github.com/ppy/osu/pull/38875\r\n* Warn users when screenshot uploads are rate limited by @LiquidPL in https://github.com/ppy/osu/pull/38922\r\n* Fix context menus potentially going offscreen in multiplayer and playlists by @khoaphhh in https://github.com/ppy/osu/pull/38901\r\n* Update style of extended details on profile p…"
+        },
+        {
+          "version": "2026.1114.0-tachyon",
+          "date": "2026-11-15T06:50:39Z",
+          "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1114.0-tachyon/osu.iOS.ipa",
+          "size": 269005613,
+          "localizedDescription": "## What's Changed\r\n* Update team API model and add request by @LiquidPL in https://github.com/ppy/osu/pull/39148\r\n* Show effect points data in editor compose screen by @Hiviexd in https://github.com/ppy/osu/pull/38905\r\n* Adjust username colours in chat by @bdach in https://github.com/ppy/osu/pull/39153\r\n* Dismiss config-persisted search criteria in freestyle select screen by @bdach in https://github.com/ppy/osu/pull/38795\r\n* Change automatic cursor size adjust to be linear at higher CS values by @peppy in https://github.com/ppy/osu/pull/39155\r\n* Add beatmap info panel for extended results views by @bdach in https://github.com/ppy/osu/pull/39156\r\n* Ensure room is joined before pushing matchmaking screen by @LiquidPL in https://github.com/ppy/osu/pull/39034\r\n* Add model for storing matchmaking user stats by @LiquidPL in https://github.com/ppy/osu/pull/39151\r\n* Fix replay settings overlay keeping keyboard focus after collapsing by @SevenSec114 in https://github.com/ppy/osu/pull/38898\r\n* Add drum touch size setting for osu!taiko by @tf2mandeokyi in https://github.com/ppy/osu/pull/34924\r\n* Add ellipsis to remaining menu items and buttons that open a dialog/overlay/url by @Joehuu in https://github.com/ppy/osu/pull/38914\r\n* Fix hotkey displays not changing their text on keymap change by @diquoks in https://github.com/ppy/osu/pull/39158\r\n* Add player info panel for extended results views by @bdach in https://github.com/ppy/osu/pull/39167\r\n* Fix terminology of \"temporarily showing all\" header when viewing difficulties of a single beatmap by @Joehuu in https://github.com/ppy/osu/pull/39166\r\n* Fix editing retro base skin causing duplicated skin name by @peppy in https://github.com/ppy/osu/pull/39165\r\n* Fix `skin.ini` not able to override settings under some scenarios by @peppy in https://github.com/ppy/osu/pull/39175\r\n* Add score info panel for extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39174\r\n* Change priority of dynamic 'hit' SFX on ranked p…"
+        },
+        {
+          "version": "2026.1110.0-tachyon",
+          "date": "2026-11-10T07:28:17Z",
+          "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1110.0-tachyon/osu.iOS.ipa",
+          "size": 268963187,
+          "localizedDescription": "## What's Changed\r\n* Adjust beatmap offset adjustment UI to be more user friendly by @peppy in https://github.com/ppy/osu/pull/39073\r\n* Add perfect indicator for legacy results screen design by @bdach in https://github.com/ppy/osu/pull/39077\r\n* Add support for encoding/decoding health graph to/from replays by @bdach in https://github.com/ppy/osu/pull/39078\r\n* Fix uneven spacing in audio offset settings by @diquoks in https://github.com/ppy/osu/pull/39079\r\n* Add localisation support to missed string on beatmap attributes display by @diquoks in https://github.com/ppy/osu/pull/39087\r\n* Add sheared button with icon variant by @LiquidPL in https://github.com/ppy/osu/pull/39085\r\n* Privatize `ScreenQueue` state handler by @LiquidPL in https://github.com/ppy/osu/pull/39074\r\n* Add health graph for legacy results screen design by @bdach in https://github.com/ppy/osu/pull/39081\r\n* Add matchmaking queue status bar component by @LiquidPL in https://github.com/ppy/osu/pull/39083\r\n* Add grade component for legacy results screen design by @bdach in https://github.com/ppy/osu/pull/39089\r\n* Fix playfield dim from slider tracking being applied late in Flashlight mod if multiple sliders are present on screen by @bdach in https://github.com/ppy/osu/pull/39088\r\n* Add retry / watch replay button components for legacy results screen design by @bdach in https://github.com/ppy/osu/pull/39091\r\n* Add online ranking button for legacy results screen design by @bdach in https://github.com/ppy/osu/pull/39096\r\n* Update framework by @peppy in https://github.com/ppy/osu/pull/39104\r\n* 👷 Migrate to Sentry.io by @ThePooN in https://github.com/ppy/osu/pull/39097\r\n* Add first pass at new solo results screen layout by @bdach in https://github.com/ppy/osu/pull/39098\r\n* Fix markdown footnote links not showing correct number by @Joehuu in https://github.com/ppy/osu/pull/39121\r\n* Fix skin editor components moving randomly when flipping by @Joehuu in https://github.com/ppy/osu/pull/39119\r\n* Refactor `TotalPlay…"
+        },
+        {
+          "version": "2026.1026.0-tachyon",
+          "date": "2026-10-26T07:18:52Z",
+          "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1026.0-tachyon/osu.iOS.ipa",
+          "size": 268717178,
+          "localizedDescription": "## What's Changed\r\n* Allow manipulation of global footer content at any time from a screen by @bdach in https://github.com/ppy/osu/pull/39026\r\n* Add score rank display for argon results screen design by @bdach in https://github.com/ppy/osu/pull/39020\r\n* Use CoreCLR runtime on Android by @smoogipoo in https://github.com/ppy/osu/pull/39029\r\n* Add background overlay component for legacy results screen design by @bdach in https://github.com/ppy/osu/pull/39036\r\n* Allow screens to specify buttons to show on the right end of the global footer by @bdach in https://github.com/ppy/osu/pull/39035\r\n* Fix some cases where playlist close footer button shouldn't be visible by @Joehuu in https://github.com/ppy/osu/pull/38913\r\n* Add score attribute text skinnable component by @bdach in https://github.com/ppy/osu/pull/39052\r\n* Add `español (Latinoamérica)` language and update names in line with web by @Joehuu in https://github.com/ppy/osu/pull/39063\r\n* Include rank and sigma in matchmaking lobby status model by @LiquidPL in https://github.com/ppy/osu/pull/39009\r\n* Fix crash when resizing selection in certain configurations by @bdach in https://github.com/ppy/osu/pull/39060\r\n* Add dynamic 'hit' SFX to ranked play score screen based on context by @nekodex in https://github.com/ppy/osu/pull/39039\r\n* Add ranking panel element for legacy results screen design by @bdach in https://github.com/ppy/osu/pull/39061\r\n* fix: not update `starDifficultyBindable` immediately in `computeStarRating()` to avoid flicker by @hesitling in https://github.com/ppy/osu/pull/37204\r\n* Adjust ranked queue visualisation for new design by @LiquidPL in https://github.com/ppy/osu/pull/38995\r\n\r\n\r\n**Full Changelog**: https://github.com/ppy/osu/compare/2026.1013.0-tachyon...2026.1026.0-tachyon"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
     }
   ]
 }
