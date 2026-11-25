@@ -1,0 +1,29 @@
+{
+  "source": {
+    "name": "M6's IPA Source",
+    "identifier": "wtf.m6.ipa-source",
+    "website": "https://github.com/emmsixx/ipa-source"
+  },
+  "apps": [
+    {
+      "name": "Rain",
+      "host": "github",
+      "repo": "ra1ncord/RainTweak",
+      "assetPattern": "^RainTweak\\.ipa$",
+      "bundleIdentifier": "com.hammerandchisel.discord",
+      "developerName": "raincord",
+      "iconURL": "https://raw.githubusercontent.com/ra1ncord/rain/main/src/assets/rain.png",
+      "localizedDescription": "Discord for iOS with the Rain tweak."
+    },
+    {
+      "name": "Kettu",
+      "host": "github",
+      "repo": "C0C0B01/KettuTweak",
+      "assetPattern": "^KettuTweak\\.ipa$",
+      "bundleIdentifier": "com.hammerandchisel.discord",
+      "developerName": "C0C0B01",
+      "iconURL": "https://codeberg.org/cocobo1/Kettu/raw/branch/main/src/assets/icons/kettu.png",
+      "localizedDescription": "Discord for iOS with the Kettu tweak."
+    }
+  ]
+}
