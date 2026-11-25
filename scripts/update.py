@@ -23,6 +23,7 @@ VERSION_LIMIT = 5
 NOTES_LIMIT = 2000
 APP_FIELDS = ("name", "bundleIdentifier", "developerName", "iconURL", "localizedDescription")
 APP_PERMISSIONS = {"entitlements": [], "privacy": {}}
+OPTIONAL_VERSION_FIELDS = ("buildVersion", "minOSVersion", "maxOSVersion")
 
 
 @dataclass(frozen=True)
@@ -101,6 +102,9 @@ def validate_version(version):
     if type(version.get("size")) is not int or version["size"] < 0:
         raise ValueError("size must be a nonnegative integer")
     require_text(version, "localizedDescription", optional=True, allow_empty=True)
+    for key in OPTIONAL_VERSION_FIELDS:
+        if key in version:
+            require_text(version, key)
     return published
 
 
@@ -142,7 +146,69 @@ def fetch_releases(host, repo):
         page += 1
 
 
+def release_notes(body):
+    if body is None:
+        return ""
+    if not isinstance(body, str):
+        raise ValueError("release notes must be a string")
+    notes = body.strip()
+    if len(notes) > NOTES_LIMIT:
+        return notes[: NOTES_LIMIT - 1].rstrip() + "…"
+    return notes
+
+
+def latest_versions(candidates):
+    versions = {}
+    for _, entry in sorted(candidates, key=lambda candidate: candidate[0], reverse=True):
+        versions.setdefault(entry["version"], entry)
+        if len(versions) == VERSION_LIMIT:
+            break
+    return list(versions.values())
+
+
+def get_source_versions(app):
+    url = require_text(app, "sourceURL")
+    require_url(url, "sourceURL")
+    request = Request(url, headers={"Accept": "application/json", "User-Agent": "ipa-source-release-updater"})
+    with urlopen(request, timeout=30) as response:
+        source = json.load(response)
+    if not isinstance(source, dict) or not isinstance(source.get("apps"), list):
+        raise ValueError("upstream source must contain an apps array")
+    listing = next(
+        (item for item in source["apps"]
+         if isinstance(item, dict) and item.get("bundleIdentifier") == app["bundleIdentifier"]),
+        None,
+    )
+    if listing is None or not isinstance(listing.get("versions"), list):
+        raise ValueError("upstream source has no versions for this bundle identifier")
+
+    candidates = []
+    for version in listing["versions"]:
+        try:
+            if not isinstance(version, dict):
+                raise ValueError("version must be an object")
+            date = require_text(version, "date")
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+                date += "T00:00:00Z"
+            entry = {
+                "version": version.get("version"),
+                "date": date,
+                "downloadURL": version.get("downloadURL"),
+                "size": version.get("size"),
+                "localizedDescription": release_notes(version.get("localizedDescription")),
+            }
+            for key in OPTIONAL_VERSION_FIELDS:
+                if key in version:
+                    entry[key] = version[key]
+            candidates.append((validate_version(entry), entry))
+        except ValueError as error:
+            logging.warning("%s: skipping upstream source version: %s", app["name"], error)
+    return latest_versions(candidates)
+
+
 def get_versions(app):
+    if "sourceURL" in app:
+        return get_source_versions(app)
     host_name = require_text(app, "host")
     host = HOSTS.get(host_name)
     if host is None:
@@ -171,29 +237,18 @@ def get_versions(app):
             )
             if asset is None:
                 raise ValueError("no asset matched assetPattern")
-            notes = release.get("body") or ""
-            if not isinstance(notes, str):
-                raise ValueError("release body must be a string")
-            notes = notes.strip()
-            if len(notes) > NOTES_LIMIT:
-                notes = notes[: NOTES_LIMIT - 1].rstrip() + "…"
             entry = {
                 "version": version,
                 "date": release.get("published_at"),
                 "downloadURL": asset.get("browser_download_url"),
                 "size": asset.get("size"),
-                "localizedDescription": notes,
+                "localizedDescription": release_notes(release.get("body")),
             }
             candidates.append((validate_version(entry), entry))
         except ValueError as error:
             logging.warning("%s release %r: %s", app["name"], tag, error)
 
-    versions = {}
-    for _, entry in sorted(candidates, key=lambda candidate: candidate[0], reverse=True):
-        versions.setdefault(entry["version"], entry)
-        if len(versions) == VERSION_LIMIT:
-            break
-    return list(versions.values())
+    return latest_versions(candidates)
 
 
 def previous_versions():

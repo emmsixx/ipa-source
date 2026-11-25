@@ -34,7 +34,7 @@
       "name": "Kettu",
       "bundleIdentifier": "com.hammerandchisel.discord",
       "developerName": "C0C0B01",
-      "iconURL": "https://codeberg.org/cocobo1/Kettu/raw/branch/main/src/assets/icons/kettu.png",
+      "iconURL": "https://raw.githubusercontent.com/C0C0B01/Kettu/main/src/assets/icons/kettu.png",
       "localizedDescription": "Discord for iOS with the Kettu tweak.",
       "versions": [
         {
@@ -50,6 +50,112 @@
           "downloadURL": "https://github.com/C0C0B01/KettuTweak/releases/download/v302.0/KettuTweak.ipa",
           "size": 89345437,
           "localizedDescription": "**Full Changelog**: https://github.com/C0C0B01/KettuTweak/commits/v302.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "Stremio",
+      "bundleIdentifier": "com.stremio.pal",
+      "developerName": "Stremio",
+      "iconURL": "https://gorlev.github.io/stremio-altstore/stremio-icon-512.png",
+      "localizedDescription": "Media player for movies, series, and live TV on iPhone and iPad.",
+      "versions": [
+        {
+          "version": "2.1.3",
+          "date": "2026-11-23T00:00:00Z",
+          "downloadURL": "https://dl.strem.io/apple/2.1.3b28/ios/stremio_iOS.ipa",
+          "size": 88297123,
+          "localizedDescription": "Features\n\n- Redesigned toast notifications with adaptive layouts and Liquid Glass styling on supported systems.\n- Added dismissible toast cards with swipe gestures and stacked notifications.\n- Added in-app notifications and modals with artwork and action buttons.\n\nFixes\n\n- Dialogs now appear one at a time, preventing announcements, profile selection, subtitle prompts and add-on confirmations from conflicting.\n- Preserved rounded-button styling on Mac, including Liquid Glass effects on supported versions and custom backgrounds on macOS 12.",
+          "buildVersion": "28",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.2",
+          "date": "2026-11-17T00:00:00Z",
+          "downloadURL": "https://dl.strem.io/apple/2.1.2b27/ios/stremio_iOS.ipa",
+          "size": 88256855,
+          "localizedDescription": "New\n\n- Added an option in Appearance settings to show titles below catalog posters.\n- Play HTTP, HTTPS and magnet links directly by pasting them into Search.\n- Added an experimental version streaming server which was rewritten in rust, available in Advanced settings and requiring an app restart.\n- Added Native Player as an external player, with playback progress syncing back to Stremio.\n\nFixes\n\n- Fixed title-preview action buttons when using the app as a guest.\n- Torrent status now shows peer counts and download speed even when a stream has no file index.\n- Clarified warnings explaining why software decoding is being used (interlaced videos).",
+          "buildVersion": "27",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.1",
+          "date": "2026-10-31T00:00:00Z",
+          "downloadURL": "https://dl.strem.io/apple/2.1.1b25/ios/stremio_iOS.ipa",
+          "size": 84752072,
+          "localizedDescription": "New\n\n- Playback speed is now remembered separately for each stream.\n- Selected audio and subtitle tracks are remembered for each stream, including when subtitles are turned off.\n- Subtitle delay is remembered for each stream, and Live Sync changes apply immediately.\n- External subtitles can now be moved vertically with a position control.\n\nRedesigned\n\n- Add-on cards on iOS and macOS now have a cleaner layout with clearer actions.\n- The add-on installation flow now opens as a content-sized sheet with an improved layout and clearer trust information.\n\nImprovements\n\n- Infuse playback progress now syncs back to Stremio.\n- Player controls better respect safe areas, camera regions and different screen layouts.\n- Subtitles no longer overlap playback buttons.\n- Torrent status no longer conflicts with the title, while loading statistics remain correctly positioned.\n\nFixes\n\n- Fixed the player hanging when opened on iOS 15.\n- Fixed the play button remaining hidden after seeking.\n- The F key now toggles fullscreen on Mac.\n- Fixed ASS subtitles not rendering correctly in KSPlayer.\n- Fixed player filter and dropdown buttons sometimes ignoring taps.\n- Fixed title-preview actions being compressed and removed unnecessary spacing when filters are hidden.\n- Fixed add-ons showing an incorrect protected warning after being uninstalled.\n- Fixed loading torrent statistics appearing in the wrong position.\n- Fixed profile PIN errors disappearing too quickly; the error now remains until the next input.\n- Capitalized add-on types when a translation is unavailable.",
+          "buildVersion": "25",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-10-21T00:00:00Z",
+          "downloadURL": "https://dl.strem.io/apple/2.1.0b24/ios/stremio_iOS.ipa",
+          "size": 84705521,
+          "localizedDescription": "New\n\n- Calendar with month navigation and a daily agenda of upcoming episodes.\n- Discover previews: tap a title to see its details inline, with trailer, library, watched and rating actions, without leaving Discover.\n- Add-ons that receive your watch activity now show a warning and ask you to confirm before you install them.\n- Support for foldable iPhones, with adaptive layouts for playback, login, account, profile picker and stream lists that keep content clear of the camera area.\n- Hover, focus and press feedback on posters.\n\nRedesigned\n\n- Settings: grouped by task, with dedicated pages and adaptive sidebar navigation.\n- Title details: richer metadata, new action buttons, artwork that fades into the background and a consistent info line for episodes.\n- Player controls on iOS and macOS, with adaptive layouts, glass styling and refreshed Next Episode and Skip Intro popups.\n- Subtitle menu: picking a language now selects its first subtitle automatically.\n- Subtitle Live Sync (Supporters): cue search, applied delay and cue timing details.\n- Profile picker (Supporters) on iOS.\n- Native menus replace the custom dropdown sheets on iOS and macOS.\n- Poster sizes and loading placeholders now match across all catalogs.\n- Updated add-ons icon in the navigation bar and profile menu.\n\nImprovements\n\n- Discover shows every filter a catalog supports, sizes its filter bar to fit and shows an error when a page fails to load.\n- Discover shows a loading indicator while more titles load and keeps your focus in place.\n- Stream lists tell apart several configured copies of the same add-on.\n- Library keeps its state when you switch tabs and shows a loading state until it's ready.\n- Downloads: better retries and HTTP error handling. Resuming works correctly after a cancel, and storage cleanup only touches downloads.\n- Settings stays in sync with the app: external player choices, Low Data Mode status and stream filter presets.\n- Settings shows subtitle opacity as a percentage, rows show the…",
+          "buildVersion": "24",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.0.8",
+          "date": "2026-09-10T00:00:00Z",
+          "downloadURL": "https://dl.strem.io/apple/2.0.8b23/ios/stremio_iOS.ipa",
+          "size": 78506200,
+          "localizedDescription": "feat: Added P2P/torrent downloads with improved persistence and restoration.\nfeat: Added download exporting and sharing with external apps.\nfeat: Added quick access to Downloads from the profile picker.\nfeat: Added live torrent statistics for peers, download speed, and completion.\nfeat: Added vertical swipe controls for brightness and volume.\nfeat: Added visual feedback for double-tap seeking.\nfeat: Added support for Gravatar profile pictures.\nfeat: Added Cinemeta configuration for eligible profiles.\nfeat: Added streaming server cache size and torrent performance settings.\nfeat: Added warnings when system configuration may limit download functionality.\nfix: Fixed tap-to-open and pause actions in Download Live Activities on iOS 17.0 and 17.1.\nfix: Continue Watching now starts playback directly at the saved position instead of seeking twice.\nfix: Fixed automatic subtitle selection and ensured subtitles refresh correctly when switching episodes.\nfix: Fixed a KSPlayer crash when leaving playback on iOS 15 and macOS 12.\nfix: Fixed the bottom navigation bar remaining visible on iOS 17 and earlier.\nfix: Fixed playback when opening videos from Downloads or deep links.\nfix: Improved player startup and local streaming server reliability.\nfix: Improved Picture in Picture compatibility on macOS 27.\n\nWith the release of iOS 27 and Xcode 27, support for macOS 11 and iOS 14 or earlier is no longer possible. iOS 15 and macOS 12 will become the minimum supported versions when support for iPhone Duo begins.",
+          "buildVersion": "23",
+          "minOSVersion": "13.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "YTKACE",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "developerName": "itzzace",
+      "iconURL": "https://raw.githubusercontent.com/itzzace/ytkace/main/SafariExtension/Resources/images/icon-128.png",
+      "localizedDescription": "YouTube with background playback, SponsorBlock, and customizable controls. Requires iOS 17 or newer.",
+      "versions": [
+        {
+          "version": "1.1.9",
+          "date": "2026-11-22T23:14:34Z",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.9/YTKACE_1.1.9_YouTube_21.47.6.ipa",
+          "size": 143414110,
+          "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.47.6\n• Action bar editor: reorder buttons and move ⋯ items into the bar\n• Added Remove AI Summaries\n• Added Avoid Notch Cutoff\n• Added an option to disable PiP from the miniplayer\n• Added a fullscreen orientation option, and vertical videos stay in portrait\n• Added the Open in YTKACE Safari extension\n• Remove Products now also hides product rows and cards in feeds, search and the iPad sidebar\n• Backups moved to their own page with last backup and size details\n• Swipe to Seek shows the preview frame and a bigger scrubber\n\nFixed:\n• Launch hang and crash with Remove Filter Chips on the new Home tabs layout\n• Products panel opening on its own\n• PiP falling back for free accounts outside the US\n• Dislike count on iPhone when Dislike is in the ⋯ menu\n• Hold speed pill in right-to-left languages and at 2x\n• Blank search with Shorts hidden\n• Messages button showing on some tabs\n• HLS playback fix not fully applying on newer YouTube versions\n\nYouTube 21.47.6 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.1.9_YouTube_21.47.6.ipa` for iOS 17 and newer\n• `YTKACE_1.1.9_YouTube_iOS16_21.33.6.ipa` for iOS 16"
+        },
+        {
+          "version": "1.1.8",
+          "date": "2026-11-15T20:23:33Z",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.8/YTKACE_1.1.8_YouTube_21.46.3.ipa",
+          "size": 141821255,
+          "localizedDescription": "by @itzzace0\n\nThe FlareStore certificate giveaway is still going in the YTKACE Telegram channel: https://t.me/ytkace\n\nWhat's new:\n• Updated to YouTube 21.46.3\n• Added Return YouTube Dislike for videos, Shorts and the description panel\n• YTKACE and YouTube buttons can now be mixed in the top row and the fullscreen bar\n• Added a left button column, and every player button can now be edited in the layout editor\n• Added fullscreen bar button toggles\n• Added a compact Quality Button and quality settings for AirPlay and Low Power Mode\n• Added an option to bypass the Premium device streaming limit\n• Added Shorts feed filters for live streams and posts\n• Shorts auto-scroll now waits while you read comments\n• Reworked Swipe to Seek and hold speed\n• PiP now uses native iOS PiP\n\nFixed:\n• Crash when the fullscreen buttons rebuild\n• PiP not starting again after a Short or after the first time\n• PiP starting when leaving the app with the video paused\n• Player download button with HLS\n• Captions turning back on after turning them off\n• Shorts missing on channels opened from a Short\n• Tab bar taps when the Shorts tab is hidden\n• Glass tab bar hidden behind incognito and the sleep timer strip\n• Controls hiding while using buttons, hold speed seeking, backup restore and title overlap\n\nYouTube 21.46.3 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.1.8_YouTube_21.46.3.ipa` for iOS 17 and newer\n• `YTKACE_1.1.8_YouTube_iOS16_21.33.6.ipa` for iOS 16"
+        },
+        {
+          "version": "1.1.7",
+          "date": "2026-11-10T21:54:48Z",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.7/YTKACE_1.1.7_YouTube_21.45.4.ipa",
+          "size": 140303052,
+          "localizedDescription": "by @itzzace0\n\n1,000 stars 🎉\nThanks for 1k stars! To celebrate, [FlareStore](https://flarestore.vip/p/ytkace) is sponsoring a giveaway of 5 certificates in the new YTKACE Telegram channel: https://t.me/ytkace\n\nWhat's new:\n• Updated to YouTube 21.45.4\n• Button Layout: drag the player buttons into YouTube's top row, the row under it, or next to the fullscreen button\n• Added a Quality Button that shows the current quality\n• Added Auto Fullscreen and Exit Fullscreen at End\n• Added Swipe to Seek\n• Added Previous/Next Skip\n• Added Keep Playing, which stops the \"Continue watching?\" pause\n• Added a Playlist tab\n• Added a default video quality and audio language for downloads\n• Added Remove Live Videos from Home\n• Added an Auto-Scroll Delay for Shorts\n• Added a minimum segment length to SponsorBlock\n• Added iPhone Duo layouts\n\nFixed:\n• Videos missing from Home on some accounts\n• Lock screen scrubbing and skip not working for downloads\n• Tabs not switching when Home is hidden\n• Live streams counted as finished in the queue\n• Auto-scroll skipping Shorts before they end\n• Show Status Bar in Fullscreen not working\n• Invisible back button with OLED in light mode\n• HLS Streams not falling back when a video fails\n• Tab icons and labels on vertical tab bars\n\nYouTube 21.45.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.1.7_YouTube_21.45.4.ipa` for iOS 17 and newer\n• `YTKACE_1.1.7_YouTube_iOS16_21.33.6.ipa` for iOS 16"
+        },
+        {
+          "version": "1.1.5",
+          "date": "2026-11-03T22:13:29Z",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.5/YTKACE_1.1.5_YouTube_21.44.4.ipa",
+          "size": 139496330,
+          "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.44.4\n• Normal Home Layout now brings back the old Home with topic chips\n• Added Turn Off Haptics\n• Added Open Links Directly\n• Added Remove Autoplay Prompt\n• Added Remove More Videos\n• Added an option to remove Listen with YouTube Music from the ⋯ menu\n• Added a rotate button to the downloads player\n• Captions can now be turned on in Always Off mode\n\nFixed:\n• Tab settings ignored on YouTube's glass tab bar\n• Glass tab bar with icon-only tabs\n• Startup tab when Home is hidden\n• Tab labels and icons on YouTube's icon-only tab bar\n• Subscriptions tab missing from the bottom bar, and its icon\n• Remove Channel Watermark not working\n• Remove End Screen not working\n• Keep Progress Bar Visible not working\n\nYouTube 21.44.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.1.5_YouTube_21.44.4.ipa` for iOS 17 and newer\n• `YTKACE_1.1.5_YouTube_iOS16_21.33.6.ipa` for iOS 16"
+        },
+        {
+          "version": "1.1.4",
+          "date": "2026-10-25T17:33:06Z",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.4/YTKACE_1.1.4_YouTube_21.42.4.ipa",
+          "size": 138006169,
+          "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.42.4\n• Added a SponsorBlock button to the player to whitelist channels, vote on segments and submit new ones\n• Added Report AI Channels to report channels to AiSList from the ⋯ menu\n• Added Clean Copied Links to remove tracking like si= from links you copy or share\n• Added options to remove items from the ⋯ menu\n• Added Tab Bar options for Liquid Glass: Default, YTKACE, YouTube or Off\n• Added Keep Shorts in Home, Search and on Channels\n\nFixed:\n• Remove Previous/Next not working in playlists\n• Blank space left when fullscreen actions are hidden\n• Remove Mixes missing some mixes\n\nYouTube 21.42.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.1.4_YouTube_21.42.4.ipa` for iOS 17 and newer\n• `YTKACE_1.1.4_YouTube_iOS16_21.33.6.ipa` for iOS 16"
         }
       ],
       "appPermissions": {

@@ -22,8 +22,26 @@
       "assetPattern": "^KettuTweak\\.ipa$",
       "bundleIdentifier": "com.hammerandchisel.discord",
       "developerName": "C0C0B01",
-      "iconURL": "https://codeberg.org/cocobo1/Kettu/raw/branch/main/src/assets/icons/kettu.png",
+      "iconURL": "https://raw.githubusercontent.com/C0C0B01/Kettu/main/src/assets/icons/kettu.png",
       "localizedDescription": "Discord for iOS with the Kettu tweak."
+    },
+    {
+      "name": "Stremio",
+      "sourceURL": "https://raw.githubusercontent.com/gorlev/stremio-altstore/main/stremio-ios.json",
+      "bundleIdentifier": "com.stremio.pal",
+      "developerName": "Stremio",
+      "iconURL": "https://gorlev.github.io/stremio-altstore/stremio-icon-512.png",
+      "localizedDescription": "Media player for movies, series, and live TV on iPhone and iPad."
+    },
+    {
+      "name": "YTKACE",
+      "host": "github",
+      "repo": "itzzace/ytkace",
+      "assetPattern": "^YTKACE_[^_]+_YouTube_[0-9.]+\\.ipa$",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "developerName": "itzzace",
+      "iconURL": "https://raw.githubusercontent.com/itzzace/ytkace/main/SafariExtension/Resources/images/icon-128.png",
+      "localizedDescription": "YouTube with background playback, SponsorBlock, and customizable controls. Requires iOS 17 or newer."
     }
   ]
 }

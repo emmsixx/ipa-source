@@ -1,48 +1,35 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center">
+  <img src="assets/icon.svg" width="84" height="84" alt="">
+</p>
 
-# ipa-source
+<h1 align="center">M6’s IPA Source</h1>
 
-In Feather, open **Sources**, tap **+**, and paste this URL.
+<p align="center">A personal Feather source that refreshes every six hours.</p>
 
-```text
-https://emmsixx.github.io/ipa-source/source.json
-```
+<p align="center">
+  <a href="https://altdirect.app/?url=https%3A%2F%2Femmsixx.github.io%2Fipa-source%2Fsource.json&amp;r=feather">
+    <img src="https://img.shields.io/badge/Add%20to%20Feather-0C7C63?style=for-the-badge" alt="Add to Feather">
+  </a>
+</p>
 
-## Add an app
+<p align="center">Or paste <code>https://emmsixx.github.io/ipa-source/source.json</code> into <strong>Sources → +</strong> in Feather.</p>
 
-Add an object to the `apps` array in [`apps.config.json`](apps.config.json). Set `host` to `github` or `codeberg` and `repo` to `owner/repository`. Use the repository that publishes the prepatched IPA as a release asset.
+## Apps
 
-```json
-{
-  "name": "Example",
-  "host": "github",
-  "repo": "owner/repository",
-  "assetPattern": "\\.ipa$",
-  "bundleIdentifier": "com.example.app",
-  "developerName": "Example Developer",
-  "iconURL": "https://example.com/icon.png",
-  "localizedDescription": "Example app for iOS."
-}
-```
+| App | What it is |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/ra1ncord/rain/main/src/assets/rain.png" width="24" alt=""> **[Rain](https://github.com/ra1ncord/RainTweak/releases)** | Discord with the Rain tweak |
+| <img src="https://raw.githubusercontent.com/C0C0B01/Kettu/main/src/assets/icons/kettu.png" width="24" alt=""> **[Kettu](https://github.com/C0C0B01/KettuTweak/releases)** | Discord with the Kettu tweak |
+| <img src="https://gorlev.github.io/stremio-altstore/stremio-icon-512.png" width="24" alt=""> **[Stremio](https://github.com/gorlev/stremio-altstore)** | Media player for iPhone and iPad |
+| <img src="https://raw.githubusercontent.com/itzzace/ytkace/main/SafariExtension/Resources/images/icon-128.png" width="24" alt=""> **[YTKACE](https://github.com/itzzace/ytkace)** | YouTube with SponsorBlock and background playback · iOS 17+ |
 
-`assetPattern` is a case-insensitive regular expression matched against asset filenames. If a release contains multiple IPAs, use an anchored pattern to select the right one, such as `^Example-iOS\\.ipa$` in JSON. The updater uses the first matching asset per release. Keep the app's original bundle ID.
+Rain and Kettu share Discord’s bundle ID. Change one in Feather when signing to install both. AltStore Classic requires unique bundle IDs in a source.
 
-Commit the config to the default branch. In GitHub, open **Actions → Update IPA source → Run workflow**, or wait for the next six-hour refresh. Drafts are skipped, prereleases are included, and the five newest matching versions are kept by publication date. If a fetch fails or returns zero usable releases, the updater keeps that app's previously published versions when available.
+<details>
+<summary>Manage this source</summary>
 
-Run these commands locally with Python 3.11 or newer to regenerate and validate the feed.
+Copy an entry in [apps.config.json](apps.config.json) and set the app’s original bundle ID. Match the IPA filename with `assetPattern` for GitHub or Codeberg releases, or use `sourceURL` to import versions from another AltStore-format feed.
 
-```sh
-python3 scripts/update.py
-python3 scripts/update.py --check
-```
+Run [Update IPA source](https://github.com/emmsixx/ipa-source/actions/workflows/update.yml) to refresh Pages immediately. To generate and validate locally, run `python3 scripts/update.py` and `python3 scripts/update.py --check`.
 
-## Upstream releases
-
-- **Rain** uses [ra1ncord/RainTweak on GitHub](https://github.com/ra1ncord/RainTweak/releases). The [Rain project on Codeberg](https://codeberg.org/raincord/rain) names RainTweak as its iOS release channel. The latest Codeberg release entries lacked IPA assets when checked, while the maintainers' GitHub releases include `RainTweak.ipa`.
-- **Kettu** uses [C0C0B01/KettuTweak on GitHub](https://github.com/C0C0B01/KettuTweak/releases). The [Kettu project](https://codeberg.org/cocobo1/Kettu) links directly to KettuTweak for iOS, and its releases include `KettuTweak.ipa`.
-
-Both apps retain Discord's `com.hammerandchisel.discord` bundle ID. To install both, give one a different bundle ID in Feather's signing options. The feed uses AltStore's JSON format, including `appPermissions`. AltStore Classic enforces unique bundle IDs and rejects this combined feed. [AltStore source specification](https://faq.altstore.io/developers/make-a-source).
-
-## GitHub Pages
-
-The workflow publishes the repository-root `source.json` through **Settings → Pages → GitHub Actions**. It commits only changes to the generated JSON and deploys directly in the same workflow, using the default `GITHUB_TOKEN`. All IPA links point to upstream release assets. On a fork, enable GitHub Actions as the Pages source and use the fork's URL.
+</details>
