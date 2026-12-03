@@ -88,6 +88,13 @@
       "localizedDescription": "YouTube with background playback, SponsorBlock, and customizable controls. Requires iOS 17 or newer.",
       "versions": [
         {
+          "version": "1.2.0",
+          "date": "2026-12-02T17:35:52Z",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.0/YTKACE_1.2.0_YouTube_21.47.6.ipa",
+          "size": 143520669,
+          "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Fullscreen bar editor: reorder buttons and move them into or out of ⋯, with Quality and Speed showing their current values\n• Report, Remix and Thanks can be hidden from the fullscreen ⋯ menu\n• Added Fix AirPlay on Roku\n• Added Disable Ambient Mode\n• Added Stop Feed Previews\n• Added Show End Time\n• Added Hide Tab Dots\n• Added Hide Voice Search\n• Added Disable Lock Screen Scrubbing\n• Added Keep Posts on Channels\n• Added Hold Search to Open Link (hold the search button to open a copied YouTube link)\n• Added a Whole Video Limit for Swipe Range\n• Added Auto Fullscreen Only When Open for the iPhone Duo\n• Reworked the iPhone Duo Laptop Layout\n• Backups can now be settings only\n• Messages and Search can now be hidden in the Shorts top bar too\n\nFixed:\n• Home feed jumping back to the top with Normal Home Layout\n• Tab bar stuck on Home after swiping out of a Short\n• Remove Suggested Videos hiding the whole watch page\n• Remove Comments leaving an empty gap\n• Settings gear missing in some languages\n• Liquid Glass tab bar turning white and shrinking on Shorts opened outside the Shorts tab\n• Dislikes missing next to likes on newer videos\n• Short descriptions showing another video's dislike count\n• Lock screen skip buttons showing while playing downloads\n\nYouTube 21.47.6 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.0_YouTube_21.47.6.ipa` for iOS 17 and newer\n• `YTKACE_1.2.0_YouTube_iOS16_21.33.6.ipa` for iOS 16"
+        },
+        {
           "version": "1.1.9",
           "date": "2026-11-22T23:14:34Z",
           "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.9/YTKACE_1.1.9_YouTube_21.47.6.ipa",
@@ -114,13 +121,6 @@
           "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.5/YTKACE_1.1.5_YouTube_21.44.4.ipa",
           "size": 139496330,
           "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.44.4\n• Normal Home Layout now brings back the old Home with topic chips\n• Added Turn Off Haptics\n• Added Open Links Directly\n• Added Remove Autoplay Prompt\n• Added Remove More Videos\n• Added an option to remove Listen with YouTube Music from the ⋯ menu\n• Added a rotate button to the downloads player\n• Captions can now be turned on in Always Off mode\n\nFixed:\n• Tab settings ignored on YouTube's glass tab bar\n• Glass tab bar with icon-only tabs\n• Startup tab when Home is hidden\n• Tab labels and icons on YouTube's icon-only tab bar\n• Subscriptions tab missing from the bottom bar, and its icon\n• Remove Channel Watermark not working\n• Remove End Screen not working\n• Keep Progress Bar Visible not working\n\nYouTube 21.44.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.1.5_YouTube_21.44.4.ipa` for iOS 17 and newer\n• `YTKACE_1.1.5_YouTube_iOS16_21.33.6.ipa` for iOS 16"
-        },
-        {
-          "version": "1.1.4",
-          "date": "2026-10-25T17:33:06Z",
-          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.1.4/YTKACE_1.1.4_YouTube_21.42.4.ipa",
-          "size": 138006169,
-          "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.42.4\n• Added a SponsorBlock button to the player to whitelist channels, vote on segments and submit new ones\n• Added Report AI Channels to report channels to AiSList from the ⋯ menu\n• Added Clean Copied Links to remove tracking like si= from links you copy or share\n• Added options to remove items from the ⋯ menu\n• Added Tab Bar options for Liquid Glass: Default, YTKACE, YouTube or Off\n• Added Keep Shorts in Home, Search and on Channels\n\nFixed:\n• Remove Previous/Next not working in playlists\n• Blank space left when fullscreen actions are hidden\n• Remove Mixes missing some mixes\n\nYouTube 21.42.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.1.4_YouTube_21.42.4.ipa` for iOS 17 and newer\n• `YTKACE_1.1.4_YouTube_iOS16_21.33.6.ipa` for iOS 16"
         }
       ],
       "appPermissions": {
