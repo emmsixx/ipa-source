@@ -136,6 +136,13 @@
       "localizedDescription": "Open-source rhythm game for iPhone and iPad.",
       "versions": [
         {
+          "version": "2026.1215.1-tachyon",
+          "date": "2026-12-15T16:31:23Z",
+          "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1215.1-tachyon/osu.iOS.ipa",
+          "size": 269425498,
+          "localizedDescription": "## What's Changed\r\n* Hide toolbar when entering new results screen by @peppy in https://github.com/ppy/osu/pull/39344\r\n* Disallow placing gameplay-related skin components on new results screen by @bdach in https://github.com/ppy/osu/pull/39345\r\n* Enable christmas mode automatically during festive period by @peppy in https://github.com/ppy/osu/pull/39348\r\n* Fix song select footer mods button updating mods when viewing a score by @peppy in https://github.com/ppy/osu/pull/39325\r\n* Integration of new results screen into solo play flows, third pass by @bdach in https://github.com/ppy/osu/pull/39349\r\n\r\n\r\n**Full Changelog**: https://github.com/ppy/osu/compare/2026.1211.1-tachyon...2026.1215.1-tachyon"
+        },
+        {
           "version": "2026.1211.1-tachyon",
           "date": "2026-12-12T13:04:18Z",
           "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1211.1-tachyon/osu.iOS.ipa",
@@ -162,13 +169,6 @@
           "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1117.0-lazer/osu.iOS.ipa",
           "size": 269016022,
           "localizedDescription": "## What's Changed\r\n* Move matchmaking pool fetching to `QueueController` by @LiquidPL in https://github.com/ppy/osu/pull/39189\r\n* Add store component for ranked play division data by @LiquidPL in https://github.com/ppy/osu/pull/39163\r\n* Update framework by @peppy in https://github.com/ppy/osu/pull/39210\r\n* Copy user setting for effect volume to hitsound volume by @peppy in https://github.com/ppy/osu/pull/39208\r\n\r\n\r\n**Full Changelog**: https://github.com/ppy/osu/compare/2026.1115.0-lazer...2026.1117.0-lazer"
-        },
-        {
-          "version": "2026.1115.0-lazer",
-          "date": "2026-11-15T11:27:22Z",
-          "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1115.0-lazer/osu.iOS.ipa",
-          "size": 269007098,
-          "localizedDescription": "## What's Changed\r\n* Fix radians/degrees mismatch in static storyboard rotation commands decode and encode by @logisticalissue in https://github.com/ppy/osu/pull/38877\r\n* Prevent `/watch` command from spectating the local user by @LiquidPL in https://github.com/ppy/osu/pull/38870\r\n* Fix `ConfirmExitDialog` localisation by @diquoks in https://github.com/ppy/osu/pull/38858\r\n* fix InspectCode scripts after nvika removal by @wakka810 in https://github.com/ppy/osu/pull/38857\r\n* Fix transform scale when key is pressed on legacy counter by @tsunyoku in https://github.com/ppy/osu/pull/38865\r\n* Avoid Velopack restart for package managed installs by @wakka810 in https://github.com/ppy/osu/pull/38856\r\n* Allow searching settings by hint text by @Joehuu in https://github.com/ppy/osu/pull/38881\r\n* Encode all colours from beatmap skin into the `.osu` by @bdach in https://github.com/ppy/osu/pull/38828\r\n* Update SFX for the final results screen of ranked play by @nekodex in https://github.com/ppy/osu/pull/38850\r\n* Fix storyboard loops being shifted on saves due to relative time in encoder by @logisticalissue in https://github.com/ppy/osu/pull/38895\r\n* Add \"notifications\" as a search term for alerts and privacy section by @Joehuu in https://github.com/ppy/osu/pull/38892\r\n* Add `Opacity` setting to `SkinnableSprite` by @stanriders in https://github.com/ppy/osu/pull/38821\r\n* Clamp object positions to [0, 512] during parsing by @bdach in https://github.com/ppy/osu/pull/38844\r\n* Allow uploading screenshots using Shift + F12 by @LiquidPL in https://github.com/ppy/osu/pull/36133\r\n* Adjust `LegacyKeyCounterDisplay` sprites alignment to match stable by @unststable81 in https://github.com/ppy/osu/pull/38875\r\n* Warn users when screenshot uploads are rate limited by @LiquidPL in https://github.com/ppy/osu/pull/38922\r\n* Fix context menus potentially going offscreen in multiplayer and playlists by @khoaphhh in https://github.com/ppy/osu/pull/38901\r\n* Update style of extended details on profile p…"
         }
       ],
       "appPermissions": {
