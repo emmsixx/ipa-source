@@ -136,6 +136,13 @@
       "localizedDescription": "Open-source rhythm game for iPhone and iPad.",
       "versions": [
         {
+          "version": "2026.1223.0-tachyon",
+          "date": "2026-12-23T04:15:17Z",
+          "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1223.0-tachyon/osu.iOS.ipa",
+          "size": 269848663,
+          "localizedDescription": "## What's Changed\r\n* Update framework by @peppy in https://github.com/ppy/osu/pull/39399\r\n* First pass sound effects for new results screen by @nekodex in https://github.com/ppy/osu/pull/39398\r\n\r\n\r\n**Full Changelog**: https://github.com/ppy/osu/compare/2026.1222.0-tachyon...2026.1223.0-tachyon"
+        },
+        {
           "version": "2026.1222.0-tachyon",
           "date": "2026-12-21T17:34:22Z",
           "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1222.0-tachyon/osu.iOS.ipa",
@@ -162,13 +169,6 @@
           "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1211.1-tachyon/osu.iOS.ipa",
           "size": 269430038,
           "localizedDescription": "## What's Changed\r\n* Fix previous/next bindings not working on playlist screen to change current selection by @peppy in https://github.com/ppy/osu/pull/39284\r\n* Replace \"View beatmap\" with \"Details...\" by @diquoks in https://github.com/ppy/osu/pull/39293\r\n* Add API model for matchmaking rating history by @LiquidPL in https://github.com/ppy/osu/pull/39235\r\n* fix results screen not showing if user state changes to Pass before all replay frames are consumed by @ILW8 in https://github.com/ppy/osu/pull/38715\r\n* Add transitions from/to extended screens on new results by @bdach in https://github.com/ppy/osu/pull/39273\r\n* Add beatmap rate & favourite controls for results catalogue view by @bdach in https://github.com/ppy/osu/pull/39286\r\n* Update playlist leaderboard design to match song select by @LiquidPL in https://github.com/ppy/osu/pull/39306\r\n* Use new footer for all `PlayerLoader` usages by @peppy in https://github.com/ppy/osu/pull/39309\r\n* Allow activating rightmost screen footer button using the select binding by @peppy in https://github.com/ppy/osu/pull/39310\r\n* Autosize the playlists close button to fit translations by @LiquidPL in https://github.com/ppy/osu/pull/39307\r\n* Clean up initialization of `TierProgressBar` by @LiquidPL in https://github.com/ppy/osu/pull/39316\r\n* Initial pass for integration of new results screen into solo play flows by @bdach in https://github.com/ppy/osu/pull/39311\r\n* Improve safety and efficiency of fetching local metadata cache by @bdach in https://github.com/ppy/osu/pull/39319\r\n* Migrate daily challenge screen to use the new footer by @LiquidPL in https://github.com/ppy/osu/pull/39288\r\n* Add ability to interact with legacy song progress to scrub replay by @Joehuu in https://github.com/ppy/osu/pull/39272\r\n* Add daily challenge profile card by @LiquidPL in https://github.com/ppy/osu/pull/39281\r\n* Fix song progress tooltip not updating while dragging outside by @Joehuu in https://github.com/ppy/osu/pull/39321\r\n* Integration of new resu…"
-        },
-        {
-          "version": "2026.1204.0-tachyon",
-          "date": "2026-12-04T11:30:45Z",
-          "downloadURL": "https://github.com/ppy/osu/releases/download/2026.1204.0-tachyon/osu.iOS.ipa",
-          "size": 269319263,
-          "localizedDescription": "## What's Changed\r\n* Fix menu beatmap background being incorrect when switching back to previous beatmap quickly by @Joehuu in https://github.com/ppy/osu/pull/39270\r\n* Add local edit checks before all beatmap downloads by @peppy in https://github.com/ppy/osu/pull/39257\r\n* Add `Rotten Fruits` mod into the osu!catch ruleset by @Tenexxt in https://github.com/ppy/osu/pull/37065\r\n* Add \"circle size\" and \"cs\" keywords to auto cursor size setting by @Joehuu in https://github.com/ppy/osu/pull/39192\r\n* Add flow key counter display by @cdwcgt in https://github.com/ppy/osu/pull/38760\r\n* Add support for displaying tournament timers by @bdach in https://github.com/ppy/osu/pull/39274\r\n* Add localisation support to skin editor and skin components by @diquoks in https://github.com/ppy/osu/pull/38194\r\n* Add profile overlay season/spotlight display by @LiquidPL in https://github.com/ppy/osu/pull/39242\r\n* Add \"Perfect Timing\" mod setting to Relax (RX) mod by @crkit-chan in https://github.com/ppy/osu/pull/34350\r\n* Fix hitsound audio level not being affected by quick retry/exit hotkeys by @peppy in https://github.com/ppy/osu/pull/39279\r\n* Allow placing notes while in hold placement mode if duration is zero by @peppy in https://github.com/ppy/osu/pull/39276\r\n* Accept `IScoreInfo` interface in performance calculator instead of `ScoreInfo` by @bdach in https://github.com/ppy/osu/pull/39249\r\n* Don't use \"Unknown\" as author when skin has no author set by @peppy in https://github.com/ppy/osu/pull/39278\r\n* Add pinned badge profile card by @LiquidPL in https://github.com/ppy/osu/pull/39283\r\n* Add performance breakdown to extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39280\r\n* Migrate playlist room screen to the new footer by @LiquidPL in https://github.com/ppy/osu/pull/39111\r\n\r\n## New Contributors\r\n* @crkit-chan made their first contribution in https://github.com/ppy/osu/pull/34350\r\n\r\n**Full Changelog**: https://github.com/ppy/osu/compare/2026.1201.0-tachyon...2026…"
         }
       ],
       "appPermissions": {
