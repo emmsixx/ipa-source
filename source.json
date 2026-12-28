@@ -181,8 +181,16 @@
       "bundleIdentifier": "rs.m6.remote",
       "developerName": "M6",
       "iconURL": "https://ipa.m6.rs/assets/remote.png",
-      "localizedDescription": "Unofficial build of the standard T3 Code mobile client. Pair directly with your computer. Requires iOS 18 or newer.",
+      "localizedDescription": "T3 Code standard client. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 18 or newer.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "date": "2026-12-28T18:20:04Z",
+          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.2/M6Remote.ipa",
+          "size": 50287737,
+          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/b898ad230d478949379a25f50bcba097e3b09373\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52352130578",
+          "minOSVersion": "18.0"
+        },
         {
           "version": "1.0.1",
           "date": "2026-12-28T17:42:57Z",
@@ -202,8 +210,16 @@
       "bundleIdentifier": "rs.m6.remote.nitro",
       "developerName": "M6",
       "iconURL": "https://ipa.m6.rs/assets/remote-nitro.png",
-      "localizedDescription": "Unofficial build of the T3 Code mobile client using Nitro UI. Pair directly with your computer. Requires iOS 17 or newer.",
+      "localizedDescription": "T3 Code Nitro client. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 17 or newer.",
       "versions": [
+        {
+          "version": "1.0.2",
+          "date": "2026-12-28T18:20:04Z",
+          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.2/M6RemoteNitro.ipa",
+          "size": 39904881,
+          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/b898ad230d478949379a25f50bcba097e3b09373\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52352130578",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.0.1",
           "date": "2026-12-28T17:42:57Z",
