@@ -1,13 +1,50 @@
 name: Build both iOS remotes
 
-on: workflow_dispatch
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild both apps even if upstream is unchanged
+        type: boolean
+        default: false
 
-# Build the two apps from the same reviewed revision. Publishing is separate.
+concurrency:
+  group: build-ios-remotes
+  cancel-in-progress: false
+
+# Upstream build scripts run only in the read-only macOS jobs.
 permissions:
   contents: read
 
 jobs:
+  check:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      revision: ${{ steps.upstream.outputs.revision }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Compare T3 Code main with the last published pair
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          revision=$(python3 scripts/check-remotes.py ${{ inputs.force && '--force' || '' }})
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          if [[ -n "$revision" ]]; then
+            echo "Building [T3 Code $revision](https://github.com/pingdotgg/t3code/commit/$revision)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No changes to mobile build inputs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.revision != ''
     runs-on: xcode-27
     timeout-minutes: 90
     strategy:
@@ -18,7 +55,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: pingdotgg/t3code
-          ref: 6a7ec8d1c590c5cd5a90b4111004f35b726ebeba
+          ref: ${{ needs.check.outputs.revision }}
           persist-credentials: false
 
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -42,3 +79,28 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
+
+  publish:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Verify and release both IPAs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ needs.check.outputs.revision }}
+        run: python3 scripts/release-remotes.py "$GITHUB_RUN_ID" --publish "$REVISION"
+
+  refresh:
+    needs: publish
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/update.yml

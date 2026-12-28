@@ -65,7 +65,7 @@
       "developerName": "M6",
       "iconURL": "https://ipa.m6.rs/assets/remote.png",
       "minOSVersion": "18.0",
-      "localizedDescription": "Unofficial build of the standard T3 Code mobile client. Pair directly with your computer. Requires iOS 18 or newer."
+      "localizedDescription": "T3 Code standard client. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 18 or newer."
     },
     {
       "name": "M6 Remote Nitro",
@@ -76,7 +76,7 @@
       "developerName": "M6",
       "iconURL": "https://ipa.m6.rs/assets/remote-nitro.png",
       "minOSVersion": "17.0",
-      "localizedDescription": "Unofficial build of the T3 Code mobile client using Nitro UI. Pair directly with your computer. Requires iOS 17 or newer."
+      "localizedDescription": "T3 Code Nitro client. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 17 or newer."
     }
   ]
 }

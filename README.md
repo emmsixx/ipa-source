@@ -26,7 +26,9 @@
 | <img src="assets/remote.png" width="24" alt=""> **[M6 Remote](https://github.com/emmsixx/ipa-source/releases)** | Unofficial build of the [standard T3 Code client](https://github.com/pingdotgg/t3code/tree/main/apps/mobile) · iOS 18+ |
 | <img src="assets/remote-nitro.png" width="24" alt=""> **[M6 Remote Nitro](https://github.com/emmsixx/ipa-source/releases)** | Unofficial build of the [Nitro UI client](https://github.com/pingdotgg/t3code/tree/main/apps/mobile-nitro) · iOS 17+ |
 
-Both M6 clients are independent builds based on [T3 Code](https://github.com/pingdotgg/t3code) and are unaffiliated with T3 Tools. They have separate bundle IDs and can be installed together. Sign each IPA in Feather and pair directly with your computer by QR code or address. These builds omit widgets and share extensions. Push notifications and Apple sign-in require capabilities unavailable in these builds.
+Both clients are unofficial builds from [T3 Code](https://github.com/pingdotgg/t3code), independent of T3 Tools. The M6 names and icons follow [T3’s public distribution policy](https://github.com/pingdotgg/t3code/blob/main/TRADEMARK.md). The separate bundle IDs let you install both. Sign each IPA in Feather and pair directly with your computer by QR code or address.
+
+These sideloaded builds omit widgets and share extensions. Push notifications and Apple sign-in require capabilities unavailable here. Updates come through Feather, with Expo over-the-air updates disabled.
 
 Rain and Kettu share Discord’s bundle ID. Change one in Feather when signing to install both. AltStore Classic requires unique bundle IDs in a source.
 
@@ -37,13 +39,13 @@ Copy an entry in [apps.config.json](apps.config.json) and set the app’s origin
 
 Run [Update IPA source](https://github.com/emmsixx/ipa-source/actions/workflows/update.yml) to refresh Pages immediately. To generate and validate locally, run `python3 scripts/update.py` and `python3 scripts/update.py --check`.
 
-### Update the M6 clients
+### Automatic builds of the standard and Nitro clients
 
-The six-hour refresh picks up published releases. Both apps build together on demand.
+[Build both iOS remotes](https://github.com/emmsixx/ipa-source/actions/workflows/build-remotes.yml) checks `pingdotgg/t3code` on `main` every 30 minutes. The [change detector](scripts/check-remotes.py) compares both mobile apps, shared packages and build inputs with the last published pair. Pushes between checks are combined. Unrelated changes skip the Mac jobs.
 
-1. To update upstream, change the pinned `pingdotgg/t3code` commit in [the build workflow](.github/workflows/build-remotes.yml). Check the branding replacements and iOS deployment targets against that revision.
-2. Run [Build both iOS remotes](https://github.com/emmsixx/ipa-source/actions/workflows/build-remotes.yml) on `main`. It builds unsigned device apps without Apple credentials. Each pair uses version `1.0.<run number>`.
-3. With Python 3.11+ and the GitHub CLI, run `python3 scripts/release-remotes.py RUN_ID` to verify both archives. Use the numeric ID from the run URL. Add `--publish` to create a release, then refresh the source or wait for the next scheduled run.
+Both apps build unsigned from the same upstream commit without Apple credentials. A separate job verifies both IPAs before publishing a single release and refreshing the feed. Each release links the exact upstream commit and workflow run. Versions use `1.0.<run number>`, so skipped checks can leave gaps.
+
+To check immediately, run the workflow on `main`. Select **Rebuild both apps** to force a new release after changing the packaging scripts. To verify a completed build locally, use Python 3.11+ and the GitHub CLI to run `python3 scripts/release-remotes.py RUN_ID` with the numeric ID from the run URL while the artifacts are available.
 
 </details>
 

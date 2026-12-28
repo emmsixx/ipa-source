@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import plistlib
 import re
@@ -52,34 +53,39 @@ def verify(ipa, app, version):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_id", type=int)
-    parser.add_argument("--publish", action="store_true", help="publish the verified pair to GitHub Releases")
+    parser.add_argument("--publish", metavar="UPSTREAM_SHA",
+                        help="publish the verified pair from the active Actions run")
     args = parser.parse_args()
     run_id = str(args.run_id)
     run = json.loads(subprocess.check_output([
         "gh", "run", "view", run_id, "--json", "workflowName,headBranch,headSha,number,conclusion,url",
     ]))
-    if (run["workflowName"] != "Build both iOS remotes" or
-            run["headBranch"] != "main" or run["conclusion"] != "success"):
-        parser.error("expected a successful remotes build from main")
-    workflow = subprocess.check_output([
-        "git", "show", f"{run['headSha']}:.github/workflows/build-remotes.yml",
-    ], text=True)
-    upstream = re.search(r"repository: pingdotgg/t3code\s+ref: ([0-9a-f]{40})\b", workflow)
-    if not upstream:
-        parser.error("expected an upstream commit pinned in the build workflow")
+    if run["workflowName"] != "Build both iOS remotes" or run["headBranch"] != "main":
+        parser.error("expected a remotes build from main")
+    if args.publish:
+        # Only the workflow can publish. Its check job selects the commit before
+        # either app runs, and the publish job depends on both builds succeeding.
+        if (run_id != os.getenv("GITHUB_RUN_ID") or run["headSha"] != os.getenv("GITHUB_SHA")
+                or not re.fullmatch("[0-9a-f]{40}", args.publish)):
+            parser.error("expected the current run and its selected upstream revision")
+    elif run["conclusion"] != "success":
+        parser.error("expected a successful build")
     version = f"1.0.{run['number']}"
     apps = {entry["name"]: entry for entry in read_json(CONFIG_PATH)["apps"]}
     with TemporaryDirectory() as tmp:
-        subprocess.run(["gh", "run", "download", run_id, "--dir", tmp], check=True)
-        files = [Path(tmp) / "mobile/M6Remote.ipa", Path(tmp) / "mobile-nitro/M6RemoteNitro.ipa"]
-        for ipa, name in zip(files, ("M6 Remote", "M6 Remote Nitro")):
+        files = []
+        for artifact, name in (("mobile", "M6 Remote"), ("mobile-nitro", "M6 Remote Nitro")):
+            directory = Path(tmp) / artifact
+            subprocess.run(["gh", "run", "download", run_id, "--name", artifact, "--dir", directory], check=True)
+            ipa = directory / (name.replace(" ", "") + ".ipa")
             verify(ipa, apps[name], version)
+            files.append(ipa)
         if args.publish:
             notes = (
                 "Unofficial builds of the standard and Nitro clients for T3 Code. "
                 "Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. "
                 "Widgets, share extensions and push notifications are unavailable.\n\n"
-                f"Source https://github.com/pingdotgg/t3code/commit/{upstream[1]}\n"
+                f"Source https://github.com/pingdotgg/t3code/commit/{args.publish}\n"
                 f"Build {run['url']}"
             )
             subprocess.run([

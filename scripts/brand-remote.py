@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+import subprocess
 
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
@@ -30,21 +31,12 @@ def mobile():
     replace(config, "variant.assets.iosIcon", "variant.assets.appIcon")
     replace(config, 'appleTeamId: "ARK85ZXQ4Z",', '')
     replace(config, "Allow T3 Code to", "Allow M6 Remote to")
-    for image in ["assets/prod/black-ios-1024.png", "apps/mobile/assets/splash/welcome-dark.png",
-                  "apps/mobile/assets/splash/welcome-light.png"]:
-        shutil.copyfile(ASSETS / "remote.png", image)
+    shutil.copyfile(ASSETS / "remote.png", "assets/prod/black-ios-1024.png")
 
     components = MOBILE / "src/components"
     replace(components / "CompactBrandTitle.tsx", 'WORDMARK_SUFFIX = "Code"', 'WORDMARK_SUFFIX = "Remote"')
     replace(components / "CompactBrandTitle.tsx", 'T3 Code, Threads', 'M6 Remote, Threads')
     replace(components / "T3Wordmark.tsx", 'accessibilityLabel="T3"', 'accessibilityLabel="M6"')
-    (components / "ui/WelcomeIntro.tsx").write_text("""import { Image } from "react-native";
-export async function preloadWelcomeArt(_scheme: string) {}
-export function WelcomeIntro({ children }: { children: React.ReactNode }) {
-  return <><Image source={require("../../../assets/splash/welcome-dark.png")}
-    style={{width: 96, height: 96, borderRadius: 22, marginBottom: 24}} />{children}</>;
-}
-""")
     about = MOBILE / "src/features/settings/SettingsAboutRouteScreen.tsx"
     replace(about, "Rate T3 Code", "M6 Remote (unofficial)")
     replace(about, "storeReviewUrl(storePlatform)", json.dumps(SOURCE))
@@ -74,14 +66,6 @@ def nitro():
     features = NITRO / "src/features"
     for screen in ("home/HomeScreen.tsx", "settings/SettingsScreen.tsx"):
         replace(features / screen, 'text: "T3 Code"', 'text: "M6 Remote Nitro"')
-    shutil.copyfile(ASSETS / "remote-nitro.png", features / "connection/m6.png")
-    (features / "connection/WelcomeIntro.tsx").write_text("""import { Image } from "nitro-ui-renderer";
-import icon from "./m6.png";
-export function WelcomeIntro({ children }: { children: React.ReactNode; width: number; scheme: string }) {
-  return <><Image image={icon} resizeMode="contain"
-    layout={{width: 96, height: 96, marginBottom: 24}} />{children}</>;
-}
-""")
     about = features / "settings/AboutScreens.tsx"
     replace(about, "Rate T3 Code", "M6 Remote Nitro (unofficial)")
     replace(about, "storeReviewUrl(storePlatform)", json.dumps(SOURCE))
@@ -92,6 +76,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app", choices=["mobile", "mobile-nitro"])
     args = parser.parse_args()
+    # Keep both upstream WelcomeIntro implementations and their shared motion.
+    subprocess.run(["node", Path(__file__).with_name("welcome-art.mjs"), MARK], check=True)
     # Both clients reuse the same path in the year-end recap.
     wrapped = Path("packages/client-runtime/src/state/wrapped.ts")
     original = wrapped.read_text().split("export const T3_WORDMARK_PATH =")[1].split('"')[1]
