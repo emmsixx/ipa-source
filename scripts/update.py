@@ -277,6 +277,8 @@ def get_versions(app):
                 "size": asset.get("size"),
                 "localizedDescription": release_notes(release.get("body")),
             }
+            if "minOSVersion" in app:
+                entry["minOSVersion"] = app["minOSVersion"]
             candidates.append((validate_version(entry), entry))
         except ValueError as error:
             logging.warning("%s release %r: %s", app["name"], tag, error)

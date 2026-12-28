@@ -55,6 +55,28 @@
       "developerName": "ppy",
       "iconURL": "https://osu.ppy.sh/images/favicon/apple-touch-icon.png",
       "localizedDescription": "Open-source rhythm game for iPhone and iPad."
+    },
+    {
+      "name": "M6 Remote",
+      "host": "github",
+      "repo": "emmsixx/ipa-source",
+      "assetPattern": "^M6Remote\\.ipa$",
+      "bundleIdentifier": "rs.m6.remote",
+      "developerName": "M6",
+      "iconURL": "https://ipa.m6.rs/assets/remote.png",
+      "minOSVersion": "18.0",
+      "localizedDescription": "Unofficial build of the standard T3 Code mobile client. Pair directly with your computer. Requires iOS 18 or newer."
+    },
+    {
+      "name": "M6 Remote Nitro",
+      "host": "github",
+      "repo": "emmsixx/ipa-source",
+      "assetPattern": "^M6RemoteNitro\\.ipa$",
+      "bundleIdentifier": "rs.m6.remote.nitro",
+      "developerName": "M6",
+      "iconURL": "https://ipa.m6.rs/assets/remote-nitro.png",
+      "minOSVersion": "17.0",
+      "localizedDescription": "Unofficial build of the T3 Code mobile client using Nitro UI. Pair directly with your computer. Requires iOS 17 or newer."
     }
   ]
 }
