@@ -126,7 +126,7 @@
       "name": "T3 Code (Unofficial)",
       "bundleIdentifier": "rs.m6.remote",
       "developerName": "M6",
-      "iconURL": "https://ipa.m6.rs/assets/remote.png",
+      "iconURL": "https://raw.githubusercontent.com/pingdotgg/t3code/b898ad230d478949379a25f50bcba097e3b09373/assets/prod/black-ios-1024.png",
       "localizedDescription": "Installs as M6 Remote. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 18 or newer.",
       "versions": [
         {
@@ -155,7 +155,7 @@
       "name": "T3 Code Nitro (Unofficial)",
       "bundleIdentifier": "rs.m6.remote.nitro",
       "developerName": "M6",
-      "iconURL": "https://ipa.m6.rs/assets/remote-nitro.png",
+      "iconURL": "https://raw.githubusercontent.com/pingdotgg/t3code/b898ad230d478949379a25f50bcba097e3b09373/assets/prod/black-ios-1024.png",
       "localizedDescription": "Installs as M6 Remote Nitro. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 17 or newer.",
       "versions": [
         {
