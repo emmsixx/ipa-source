@@ -1,13 +1,11 @@
-"""Apply M6 names and artwork in the disposable, pinned upstream checkout."""
+"""Apply M6 names and in-app artwork, preserving both upstream iOS app icons."""
 
 import argparse
 import json
 from pathlib import Path
-import shutil
 import subprocess
 
 
-ASSETS = Path(__file__).resolve().parents[1] / "assets"
 # The mobile wordmark and year-end views share the same SVG viewBox.
 MARK = ("M16 93V37H30L41 59L52 37H66V93H53V60L41 83L29 60V93Z"
         "M103 37L88 56C101 53 110 61 110 74C110 86 101 94 90 94C78 94 70 86 70 74"
@@ -28,10 +26,8 @@ def mobile():
     config = MOBILE / "app.config.ts"
     replace(config, 'appName: "T3 Code"', 'appName: "M6 Remote"')
     replace(config, 'scheme: "t3code"', 'scheme: "m6remote"')
-    replace(config, "variant.assets.iosIcon", "variant.assets.appIcon")
     replace(config, 'appleTeamId: "ARK85ZXQ4Z",', '')
     replace(config, "Allow T3 Code to", "Allow M6 Remote to")
-    shutil.copyfile(ASSETS / "remote.png", "assets/prod/black-ios-1024.png")
 
     components = MOBILE / "src/components"
     replace(components / "CompactBrandTitle.tsx", 'WORDMARK_SUFFIX = "Code"', 'WORDMARK_SUFFIX = "Remote"')
@@ -49,15 +45,6 @@ def nitro():
     replace(project, "com.t3tools.nitrotrial", "rs.m6.remote.nitro")
     app = NITRO / "ios/ReactNitro"
     replace(app / "Info.plist", "Allow T3 Code to", "Allow M6 Remote Nitro to")
-    # Xcode discovers this asset catalog through its synchronized project group.
-    shutil.rmtree(app / "AppIcon.icon")
-    icons = app / "Assets.xcassets/AppIcon.appiconset"
-    icons.mkdir()
-    shutil.copyfile(ASSETS / "remote-nitro.png", icons / "Icon.png")
-    (icons / "Contents.json").write_text(json.dumps({
-        "images": [{"idiom": "universal", "platform": "ios", "size": "1024x1024", "filename": "Icon.png"}],
-        "info": {"author": "xcode", "version": 1},
-    }))
     (app / "Assets.xcassets/T3Wordmark.imageset/wordmark.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="15.5 37 95 57" width="95" height="57">'
         f'<path d="{MARK}" fill-rule="evenodd"/></svg>'

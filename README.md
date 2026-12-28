@@ -24,7 +24,7 @@
 | <img src="https://raw.githubusercontent.com/pingdotgg/t3code/b898ad230d478949379a25f50bcba097e3b09373/assets/prod/black-ios-1024.png" width="24" alt=""> **[T3 Code (Unofficial)](https://github.com/emmsixx/ipa-source/releases)** | [Standard client](https://github.com/pingdotgg/t3code/tree/main/apps/mobile) · Installs as M6 Remote · iOS 18+ |
 | <img src="https://raw.githubusercontent.com/pingdotgg/t3code/b898ad230d478949379a25f50bcba097e3b09373/assets/prod/black-ios-1024.png" width="24" alt=""> **[T3 Code Nitro (Unofficial)](https://github.com/emmsixx/ipa-source/releases)** | [Nitro UI client](https://github.com/pingdotgg/t3code/tree/main/apps/mobile-nitro) · Installs as M6 Remote Nitro · iOS 17+ |
 
-Both clients are unofficial builds from [T3 Code](https://github.com/pingdotgg/t3code), independent of T3 Tools. The installed apps use M6 names and icons. The separate bundle IDs let you install both. Sign each IPA in Feather and pair directly with your computer by QR code or address.
+Both clients are unofficial builds from [T3 Code](https://github.com/pingdotgg/t3code), independent of T3 Tools. They keep their M6 names and use the upstream iOS icons. Look for the orange lightning badge on Nitro. The separate bundle IDs let you install both. Sign each IPA in Feather and pair directly with your computer by QR code or address.
 
 These sideloaded builds omit widgets and share extensions. Push notifications and Apple sign-in require capabilities unavailable here. Updates come through Feather, with Expo over-the-air updates disabled.
 
