@@ -130,6 +130,14 @@
       "localizedDescription": "Installs as M6 Remote. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 18 or newer.",
       "versions": [
         {
+          "version": "1.0.3",
+          "date": "2026-12-28T19:40:28Z",
+          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.3/M6Remote.ipa",
+          "size": 54543156,
+          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/998281decb7f96a0b65f7c7070cd97409cb7ec3f\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52364236108",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "1.0.2",
           "date": "2026-12-28T18:20:04Z",
           "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.2/M6Remote.ipa",
@@ -158,6 +166,14 @@
       "iconURL": "https://raw.githubusercontent.com/pingdotgg/t3code/b898ad230d478949379a25f50bcba097e3b09373/assets/prod/black-ios-1024.png",
       "localizedDescription": "Installs as M6 Remote Nitro. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 17 or newer.",
       "versions": [
+        {
+          "version": "1.0.3",
+          "date": "2026-12-28T19:40:28Z",
+          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.3/M6RemoteNitro.ipa",
+          "size": 44452500,
+          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/998281decb7f96a0b65f7c7070cd97409cb7ec3f\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52364236108",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.0.2",
           "date": "2026-12-28T18:20:04Z",
