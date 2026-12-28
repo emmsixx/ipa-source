@@ -57,7 +57,8 @@
       "localizedDescription": "Open-source rhythm game for iPhone and iPad."
     },
     {
-      "name": "M6 Remote",
+      "name": "T3 Code (Unofficial)",
+      "bundleDisplayName": "M6 Remote",
       "host": "github",
       "repo": "emmsixx/ipa-source",
       "assetPattern": "^M6Remote\\.ipa$",
@@ -65,10 +66,11 @@
       "developerName": "M6",
       "iconURL": "https://ipa.m6.rs/assets/remote.png",
       "minOSVersion": "18.0",
-      "localizedDescription": "T3 Code standard client. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 18 or newer."
+      "localizedDescription": "Installs as M6 Remote. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 18 or newer."
     },
     {
-      "name": "M6 Remote Nitro",
+      "name": "T3 Code Nitro (Unofficial)",
+      "bundleDisplayName": "M6 Remote Nitro",
       "host": "github",
       "repo": "emmsixx/ipa-source",
       "assetPattern": "^M6RemoteNitro\\.ipa$",
@@ -76,7 +78,7 @@
       "developerName": "M6",
       "iconURL": "https://ipa.m6.rs/assets/remote-nitro.png",
       "minOSVersion": "17.0",
-      "localizedDescription": "T3 Code Nitro client. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 17 or newer."
+      "localizedDescription": "Installs as M6 Remote Nitro. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 17 or newer."
     }
   ]
 }

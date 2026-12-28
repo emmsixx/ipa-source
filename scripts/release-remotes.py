@@ -26,7 +26,7 @@ def verify(ipa, app, version):
         info = plistlib.loads(archive.read(manifest))
         expected = {
             "CFBundleIdentifier": app["bundleIdentifier"],
-            "CFBundleDisplayName": app["name"],
+            "CFBundleDisplayName": app["bundleDisplayName"],
             "CFBundleShortVersionString": version,
             "MinimumOSVersion": app["minOSVersion"],
             "CFBundleSupportedPlatforms": ["iPhoneOS"],
@@ -71,7 +71,10 @@ def main():
     elif run["conclusion"] != "success":
         parser.error("expected a successful build")
     version = f"1.0.{run['number']}"
-    apps = {entry["name"]: entry for entry in read_json(CONFIG_PATH)["apps"]}
+    apps = {
+        entry["bundleDisplayName"]: entry
+        for entry in read_json(CONFIG_PATH)["apps"] if "bundleDisplayName" in entry
+    }
     with TemporaryDirectory() as tmp:
         files = []
         for artifact, name in (("mobile", "M6 Remote"), ("mobile-nitro", "M6 Remote Nitro")):
