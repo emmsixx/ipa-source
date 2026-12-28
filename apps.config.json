@@ -7,26 +7,6 @@
   },
   "apps": [
     {
-      "name": "Rain",
-      "host": "github",
-      "repo": "ra1ncord/RainTweak",
-      "assetPattern": "^RainTweak\\.ipa$",
-      "bundleIdentifier": "com.hammerandchisel.discord",
-      "developerName": "raincord",
-      "iconURL": "https://raw.githubusercontent.com/ra1ncord/rain/main/src/assets/rain.png",
-      "localizedDescription": "Discord for iOS with the Rain tweak."
-    },
-    {
-      "name": "Kettu",
-      "host": "github",
-      "repo": "C0C0B01/KettuTweak",
-      "assetPattern": "^KettuTweak\\.ipa$",
-      "bundleIdentifier": "com.hammerandchisel.discord",
-      "developerName": "C0C0B01",
-      "iconURL": "https://raw.githubusercontent.com/C0C0B01/Kettu/main/src/assets/icons/kettu.png",
-      "localizedDescription": "Discord for iOS with the Kettu tweak."
-    },
-    {
       "name": "Stremio",
       "host": "stremio",
       "sourceURL": "https://dl.strem.io/apple/altstore/source.json",

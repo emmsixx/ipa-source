@@ -5,60 +5,6 @@
   "website": "https://ipa.m6.rs/",
   "apps": [
     {
-      "name": "Rain",
-      "bundleIdentifier": "com.hammerandchisel.discord",
-      "developerName": "raincord",
-      "iconURL": "https://raw.githubusercontent.com/ra1ncord/rain/main/src/assets/rain.png",
-      "localizedDescription": "Discord for iOS with the Rain tweak.",
-      "versions": [
-        {
-          "version": "1.2.0",
-          "date": "2026-09-17T15:55:39Z",
-          "downloadURL": "https://github.com/ra1ncord/RainTweak/releases/download/v1.2.0/RainTweak.ipa",
-          "size": 107065935,
-          "localizedDescription": ""
-        },
-        {
-          "version": "0.9.3",
-          "date": "2026-06-19T18:07:00Z",
-          "downloadURL": "https://github.com/ra1ncord/RainTweak/releases/download/v0.9.3/RainTweak.ipa",
-          "size": 107515564,
-          "localizedDescription": ""
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      }
-    },
-    {
-      "name": "Kettu",
-      "bundleIdentifier": "com.hammerandchisel.discord",
-      "developerName": "C0C0B01",
-      "iconURL": "https://raw.githubusercontent.com/C0C0B01/Kettu/main/src/assets/icons/kettu.png",
-      "localizedDescription": "Discord for iOS with the Kettu tweak.",
-      "versions": [
-        {
-          "version": "305.1",
-          "date": "2026-03-08T22:04:51Z",
-          "downloadURL": "https://github.com/C0C0B01/KettuTweak/releases/download/v305.1/KettuTweak.ipa",
-          "size": 94058786,
-          "localizedDescription": "**Full Changelog**: https://github.com/C0C0B01/KettuTweak/commits/v305.1"
-        },
-        {
-          "version": "302.0",
-          "date": "2026-03-08T14:59:05Z",
-          "downloadURL": "https://github.com/C0C0B01/KettuTweak/releases/download/v302.0/KettuTweak.ipa",
-          "size": 89345437,
-          "localizedDescription": "**Full Changelog**: https://github.com/C0C0B01/KettuTweak/commits/v302.0"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      }
-    },
-    {
       "name": "Stremio",
       "bundleIdentifier": "com.stremio.pal",
       "developerName": "Stremio",

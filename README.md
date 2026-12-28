@@ -18,8 +18,6 @@
 
 | App | What it is |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/ra1ncord/rain/main/src/assets/rain.png" width="24" alt=""> **[Rain](https://github.com/ra1ncord/RainTweak/releases)** | Discord with the Rain tweak |
-| <img src="https://raw.githubusercontent.com/C0C0B01/Kettu/main/src/assets/icons/kettu.png" width="24" alt=""> **[Kettu](https://github.com/C0C0B01/KettuTweak/releases)** | Discord with the Kettu tweak |
 | <img src="https://www.stremio.com/website/stremio-purple-small.png" width="24" alt=""> **[Stremio](https://www.stremio.com/downloads)** | Media player for iPhone and iPad |
 | <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3c/40/e9/3c40e960-3fc8-beba-ad9a-b71ac5c9e59d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg" width="24" alt=""> **[YTKACE](https://github.com/itzzace/ytkace)** | YouTube with SponsorBlock and background playback · iOS 17+ |
 | <img src="https://osu.ppy.sh/images/favicon/apple-touch-icon.png" width="24" alt=""> **[osu!lazer](https://github.com/ppy/osu/releases)** | Open-source rhythm game for iPhone and iPad |
@@ -29,8 +27,6 @@
 Both clients are unofficial builds from [T3 Code](https://github.com/pingdotgg/t3code), independent of T3 Tools. The M6 names and icons follow [T3’s public distribution policy](https://github.com/pingdotgg/t3code/blob/main/TRADEMARK.md). The separate bundle IDs let you install both. Sign each IPA in Feather and pair directly with your computer by QR code or address.
 
 These sideloaded builds omit widgets and share extensions. Push notifications and Apple sign-in require capabilities unavailable here. Updates come through Feather, with Expo over-the-air updates disabled.
-
-Rain and Kettu share Discord’s bundle ID. Change one in Feather when signing to install both. AltStore Classic requires unique bundle IDs in a source.
 
 <details>
 <summary>Manage this source</summary>
