@@ -34,3 +34,7 @@ Copy an entry in [apps.config.json](apps.config.json) and set the app’s origin
 Run [Update IPA source](https://github.com/emmsixx/ipa-source/actions/workflows/update.yml) to refresh Pages immediately. To generate and validate locally, run `python3 scripts/update.py` and `python3 scripts/update.py --check`.
 
 </details>
+
+## License
+
+The source code is available under the [MIT License](LICENSE). The bundled Instrument Serif font uses the [SIL Open Font License](assets/instrument-serif-OFL.txt). The listed apps and their icons remain subject to their respective owners’ terms.
