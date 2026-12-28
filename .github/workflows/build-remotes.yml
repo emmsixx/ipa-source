@@ -1,0 +1,44 @@
+name: Build both iOS remotes
+
+on: workflow_dispatch
+
+# Build the two apps from the same reviewed revision. Publishing is separate.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [mobile, mobile-nitro]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: pingdotgg/t3code
+          ref: 6a7ec8d1c590c5cd5a90b4111004f35b726ebeba
+          persist-credentials: false
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          path: feed
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --filter=@t3tools/${{ matrix.app }}... --filter=@t3tools/scripts... --frozen-lockfile
+          save-pnpm-store: false
+
+      - name: Build unsigned iPhone and iPad app
+        run: bash feed/scripts/build-remote.sh "${{ matrix.app }}" "1.0.${{ github.run_number }}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.app }}
+          path: ${{ runner.temp }}/packages/*.ipa
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
