@@ -18,7 +18,7 @@ case "$app" in
     export T3CODE_MOBILE_UPDATES_ENABLED=0 EXPO_NO_GIT_STATUS=1 EXPO_NO_TELEMETRY=1
     python3 "$scripts/brand-remote.py" "$app"
     (cd apps/mobile && vp exec expo prebuild --clean --platform ios --no-install && cd ios && pod install)
-    project=(-workspace apps/mobile/ios/M6Remote.xcworkspace -scheme M6Remote)
+    project=(-workspace apps/mobile/ios/T3Code.xcworkspace -scheme T3Code)
     ;;
   mobile-nitro)
     name=M6RemoteNitro

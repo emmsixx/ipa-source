@@ -72,16 +72,20 @@ def main():
         parser.error("expected a successful build")
     version = f"1.0.{run['number']}"
     apps = {
-        entry["bundleDisplayName"]: entry
+        entry["bundleIdentifier"]: entry
         for entry in read_json(CONFIG_PATH)["apps"] if "bundleDisplayName" in entry
     }
     with TemporaryDirectory() as tmp:
         files = []
-        for artifact, name in (("mobile", "M6 Remote"), ("mobile-nitro", "M6 Remote Nitro")):
+        # Bundle IDs and release filenames stay stable across display name changes.
+        for artifact, bundle in (("mobile", "rs.m6.remote"), ("mobile-nitro", "rs.m6.remote.nitro")):
             directory = Path(tmp) / artifact
             subprocess.run(["gh", "run", "download", run_id, "--name", artifact, "--dir", directory], check=True)
-            ipa = directory / (name.replace(" ", "") + ".ipa")
-            verify(ipa, apps[name], version)
+            app = apps[bundle]
+            ipa, = directory.glob("*.ipa")
+            if not re.fullmatch(app["assetPattern"], ipa.name):
+                raise ValueError(f"{ipa.name}: unexpected filename for {bundle}")
+            verify(ipa, app, version)
             files.append(ipa)
         if args.publish:
             notes = (
@@ -93,7 +97,7 @@ def main():
             )
             subprocess.run([
                 "gh", "release", "create", f"v{version}", "--target", run["headSha"],
-                "--title", f"M6 Remote and M6 Remote Nitro {version}", "--notes", notes, *files,
+                "--title", f"T3 Code and T3 Code Nitro {version} (Unofficial)", "--notes", notes, *files,
             ], check=True)
 
 
