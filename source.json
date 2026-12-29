@@ -130,6 +130,14 @@
       "localizedDescription": "Installs as T3 Code. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 18 or newer.",
       "versions": [
         {
+          "version": "1.0.8",
+          "date": "2026-12-29T23:27:35Z",
+          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.8/M6Remote.ipa",
+          "size": 54835038,
+          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/edd2e3ecd3f99f1f449fd58101f9fbbac9adaee6\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52630976586",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "1.0.7",
           "date": "2026-12-29T18:12:45Z",
           "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.7/M6Remote.ipa",
@@ -160,14 +168,6 @@
           "size": 54543698,
           "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/b5ba31256168298cb8311ba9333144c2929106df\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52371402065",
           "minOSVersion": "18.0"
-        },
-        {
-          "version": "1.0.3",
-          "date": "2026-12-28T19:40:28Z",
-          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.3/M6Remote.ipa",
-          "size": 54543156,
-          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/998281decb7f96a0b65f7c7070cd97409cb7ec3f\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52364236108",
-          "minOSVersion": "18.0"
         }
       ],
       "appPermissions": {
@@ -182,6 +182,14 @@
       "iconURL": "https://raw.githubusercontent.com/pingdotgg/t3code/b898ad230d478949379a25f50bcba097e3b09373/assets/prod/black-ios-1024.png",
       "localizedDescription": "Installs as T3 Code Nitro. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 17 or newer.",
       "versions": [
+        {
+          "version": "1.0.8",
+          "date": "2026-12-29T23:27:35Z",
+          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.8/M6RemoteNitro.ipa",
+          "size": 45189749,
+          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/edd2e3ecd3f99f1f449fd58101f9fbbac9adaee6\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52630976586",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.0.7",
           "date": "2026-12-29T18:12:45Z",
@@ -212,14 +220,6 @@
           "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.4/M6RemoteNitro.ipa",
           "size": 44452786,
           "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/b5ba31256168298cb8311ba9333144c2929106df\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52371402065",
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "1.0.3",
-          "date": "2026-12-28T19:40:28Z",
-          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.3/M6RemoteNitro.ipa",
-          "size": 44452500,
-          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/998281decb7f96a0b65f7c7070cd97409cb7ec3f\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52364236108",
           "minOSVersion": "17.0"
         }
       ],
