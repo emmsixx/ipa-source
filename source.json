@@ -130,6 +130,14 @@
       "localizedDescription": "Installs as T3 Code. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 18 or newer.",
       "versions": [
         {
+          "version": "1.0.5",
+          "date": "2026-12-29T02:26:17Z",
+          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.5/M6Remote.ipa",
+          "size": 54566903,
+          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/baf86b353786b1bbbe9524ff946dd4b158addab4\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52427844674",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "1.0.4",
           "date": "2026-12-28T20:19:12Z",
           "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.4/M6Remote.ipa",
@@ -174,6 +182,14 @@
       "iconURL": "https://raw.githubusercontent.com/pingdotgg/t3code/b898ad230d478949379a25f50bcba097e3b09373/assets/prod/black-ios-1024.png",
       "localizedDescription": "Installs as T3 Code Nitro. Unofficial build by M6, independent of T3 Tools. Pair directly with your computer. Requires iOS 17 or newer.",
       "versions": [
+        {
+          "version": "1.0.5",
+          "date": "2026-12-29T02:26:17Z",
+          "downloadURL": "https://github.com/emmsixx/ipa-source/releases/download/v1.0.5/M6RemoteNitro.ipa",
+          "size": 44186143,
+          "localizedDescription": "Unofficial builds of the standard and Nitro clients for T3 Code. Built by M6, independent of T3 Tools. Sign the IPA in Feather and pair directly. Widgets, share extensions and push notifications are unavailable.\n\nSource https://github.com/pingdotgg/t3code/commit/baf86b353786b1bbbe9524ff946dd4b158addab4\nBuild https://github.com/emmsixx/ipa-source/actions/runs/52427844674",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.0.4",
           "date": "2026-12-28T20:19:12Z",
