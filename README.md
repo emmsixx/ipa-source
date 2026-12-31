@@ -18,6 +18,7 @@
 
 | App | What it is |
 | --- | --- |
+| <img src="https://raw.githubusercontent.com/emmsixx/unnamed-music-app/main/apps/ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="24" alt=""> **[Unnamed Music (Preview)](https://github.com/emmsixx/unnamed-music-app/releases)** | Navidrome player with optional Lidarr integration · iPhone, iOS 17+ |
 | <img src="https://www.stremio.com/website/stremio-purple-small.png" width="24" alt=""> **[Stremio](https://www.stremio.com/downloads)** | Media player for iPhone and iPad |
 | <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3c/40/e9/3c40e960-3fc8-beba-ad9a-b71ac5c9e59d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg" width="24" alt=""> **[YTKACE](https://github.com/itzzace/ytkace)** | YouTube with SponsorBlock and background playback · iOS 17+ |
 | <img src="https://osu.ppy.sh/images/favicon/apple-touch-icon.png" width="24" alt=""> **[osu!lazer](https://github.com/ppy/osu/releases)** | Open-source rhythm game for iPhone and iPad |
@@ -32,6 +33,10 @@ These sideloaded builds omit widgets and share extensions. Push notifications an
 <summary>Manage this source</summary>
 
 Copy an entry in [apps.config.json](apps.config.json) and set the app’s original bundle ID. Match the IPA filename with `assetPattern` for GitHub or Codeberg releases, or use `sourceURL` to import versions from another AltStore-format feed.
+
+Set `prerelease` to `true` for prereleases only or `false` for stable releases only. Omit it to include both. Unnamed Music (Preview) tracks unsigned iPhone IPAs marked as prereleases on GitHub.
+
+When the release tag differs from the IPA version, the named groups `version` and `buildVersion` in `assetPattern` can read the iOS version and build number from the filename. The website displays the release tag.
 
 Run [Update IPA source](https://github.com/emmsixx/ipa-source/actions/workflows/update.yml) to refresh Pages immediately. To generate and validate locally, run `python3 scripts/update.py` and `python3 scripts/update.py --check`.
 

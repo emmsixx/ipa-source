@@ -5,6 +5,29 @@
   "website": "https://ipa.m6.rs/",
   "apps": [
     {
+      "name": "Unnamed Music (Preview)",
+      "bundleIdentifier": "app.unnamedmusic.player",
+      "developerName": "M6",
+      "iconURL": "https://raw.githubusercontent.com/emmsixx/unnamed-music-app/main/apps/ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "localizedDescription": "Stream from your Navidrome server and request albums with Lidarr. Installs as Unnamed Music on iPhone with iOS 17 or newer.",
+      "versions": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-31T03:37:27Z",
+          "downloadURL": "https://github.com/emmsixx/unnamed-music-app/releases/download/v0.4.0-alpha.3/UnnamedMusic-0.4.0-build-15.1-unsigned.ipa",
+          "size": 6108372,
+          "localizedDescription": "Unnamed Music streams from your Navidrome server. This is the first public alpha. Expect bugs and rough edges.\n\n## Downloads\n\n- [Windows x64](https://github.com/emmsixx/unnamed-music-app/releases/download/v0.4.0-alpha.3/UnnamedMusic-0.4.0-build-15.1-windows-x86_64.exe) — Run the unsigned executable directly. Windows may show a SmartScreen warning.\n- [iPhone, iOS 17 or later](https://github.com/emmsixx/unnamed-music-app/releases/download/v0.4.0-alpha.3/UnnamedMusic-0.4.0-build-15.1-unsigned.ipa) — Sign the IPA with your own certificate in [Feather](https://github.com/claration/feather).\n- [macOS and Linux](https://github.com/emmsixx/unnamed-music-app/blob/v0.4.0-alpha.3/docs/building.md#desktop) — Build from source.\n\n## What to try\n\n- Set a sleep timer for 15, 30, 45 or 60 minutes, or stop at the end of a song or album.\n- Use **Settings → Playback → Volume leveling** to balance songs or albums with ReplayGain tags.\n- Add songs to the queue. The player asks before replacing them.\n- On desktop, use media keys or headset buttons with the window hidden. You can also keep the computer awake while music plays.\n\nBoth downloads come from [build 15.1](https://github.com/emmsixx/unnamed-music-app/actions/runs/52893686792). This build hasn't been tested on physical devices.\n\n[User guide](https://github.com/emmsixx/unnamed-music-app/blob/v0.4.0-alpha.3/docs/listening.md) · [SHA-256 checksums](https://github.com/emmsixx/unnamed-music-app/releases/download/v0.4.0-alpha.3/SHA256SUMS.txt) · [Source code (MPL 2.0)](https://github.com/emmsixx/unnamed-music-app/tree/7d3f9bb1a54e25527ad12dd216cfa3efd9a587f4) · [Third-party notices and dependency sources](https://github.com/emmsixx/unnamed-music-app/releases/download/v0.4.0-alpha.3/UnnamedMusic-0.4.0-alpha.3-notices.zip)",
+          "buildVersion": "15.1",
+          "marketingVersion": "0.4.0-alpha.3",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
       "name": "Stremio",
       "bundleIdentifier": "com.stremio.pal",
       "developerName": "Stremio",

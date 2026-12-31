@@ -280,7 +280,8 @@
       name.textContent = app.name;
       description.textContent = app.localizedDescription;
       version.className = "version";
-      version.textContent = app.versions[0]?.version ?? "";
+      const latest = app.versions[0];
+      version.textContent = latest?.marketingVersion ?? latest?.version ?? "";
 
       details.append(name, description);
       row.append(icon, details, version);

@@ -24,7 +24,7 @@ VERSION_LIMIT = 5
 NOTES_LIMIT = 2000
 APP_FIELDS = ("name", "bundleIdentifier", "developerName", "iconURL", "localizedDescription")
 APP_PERMISSIONS = {"entitlements": [], "privacy": {}}
-OPTIONAL_VERSION_FIELDS = ("buildVersion", "minOSVersion", "maxOSVersion")
+OPTIONAL_VERSION_FIELDS = ("buildVersion", "marketingVersion", "minOSVersion", "maxOSVersion")
 
 
 @dataclass(frozen=True)
@@ -250,6 +250,9 @@ def get_versions(app):
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo, re.ASCII) or {".", ".."}.intersection(repo.split("/")):
         raise ValueError("repo must be in owner/repo format")
     pattern = re.compile(require_text(app, "assetPattern"), re.IGNORECASE)
+    prerelease = app.get("prerelease")
+    if prerelease is not None and not isinstance(prerelease, bool):
+        raise ValueError("prerelease must be a boolean")
     candidates = []
     for release in fetch_releases(host, repo):
         if not isinstance(release, dict):
@@ -257,26 +260,34 @@ def get_versions(app):
             continue
         if release.get("draft"):
             continue
+        if prerelease is not None and release.get("prerelease") is not prerelease:
+            continue
         tag = release.get("tag_name")
         try:
-            version = require_text(release, "tag_name").removeprefix("v")
+            tag_version = require_text(release, "tag_name").removeprefix("v")
             assets = release.get("assets", [])
             if not isinstance(assets, list):
                 raise ValueError("assets must be a list")
-            asset = next(
-                (entry for entry in assets if isinstance(entry, dict)
-                 and isinstance(entry.get("name"), str) and pattern.search(entry["name"])),
-                None,
-            )
-            if asset is None:
+            for asset in assets:
+                if not isinstance(asset, dict) or not isinstance(asset.get("name"), str):
+                    continue
+                match = pattern.search(asset["name"])
+                if match:
+                    break
+            else:
                 raise ValueError("no asset matched assetPattern")
+            fields = match.groupdict()
             entry = {
-                "version": version,
+                "version": fields.get("version") or tag_version,
                 "date": release.get("published_at"),
                 "downloadURL": asset.get("browser_download_url"),
                 "size": asset.get("size"),
                 "localizedDescription": release_notes(release.get("body")),
             }
+            if fields.get("buildVersion"):
+                entry["buildVersion"] = fields["buildVersion"]
+            if entry["version"] != tag_version:
+                entry["marketingVersion"] = tag_version
             if "minOSVersion" in app:
                 entry["minOSVersion"] = app["minOSVersion"]
             candidates.append((validate_version(entry), entry))
