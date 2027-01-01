@@ -4,7 +4,7 @@
 
 <h1 align="center">M6’s IPA Source</h1>
 
-<p align="center"><a href="https://ipa.m6.rs/">Browse the source</a> · Refreshes every six hours</p>
+<p align="center"><a href="https://ipa.m6.rs/">Browse the source</a> · Update checks scheduled every 30 minutes</p>
 
 <p align="center">
   <a href="https://altdirect.app/?url=https%3A%2F%2Fipa.m6.rs%2Fsource.json&amp;r=feather">
@@ -38,7 +38,7 @@ Set `prerelease` to `true` for prereleases only or `false` for stable releases o
 
 When the release tag differs from the IPA version, the named groups `version` and `buildVersion` in `assetPattern` can read the iOS version and build number from the filename. The website displays the release tag.
 
-Run [Update IPA source](https://github.com/emmsixx/ipa-source/actions/workflows/update.yml) to refresh Pages immediately. To generate and validate locally, run `python3 scripts/update.py` and `python3 scripts/update.py --check`.
+GitHub Actions checks for new releases at 17 and 47 minutes past each hour. Scheduled runs can be delayed. Run [Update IPA source](https://github.com/emmsixx/ipa-source/actions/workflows/update.yml) to refresh Pages on demand. To generate and validate locally, run `python3 scripts/update.py` and `python3 scripts/update.py --check`.
 
 ### Automatic builds of the standard and Nitro clients
 
