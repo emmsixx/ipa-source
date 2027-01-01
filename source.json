@@ -12,6 +12,16 @@
       "localizedDescription": "Stream from your Navidrome server and request albums with Lidarr. Installs as Unnamed Music on iPhone with iOS 17 or newer.",
       "versions": [
         {
+          "version": "0.5.0",
+          "date": "2027-01-01T22:01:35Z",
+          "downloadURL": "https://github.com/emmsixx/unnamed-music-app/releases/download/v0.5.0-alpha.1/UnnamedMusic-0.5.0-build-16.1-unsigned.ipa",
+          "size": 6152430,
+          "localizedDescription": "You can now favorite songs in Navidrome from the player and open context menus on desktop. Unnamed Music is still an early experiment. Expect bugs and rough edges.\n\n## What's new\n\n- **Favorites on desktop and iPhone.** Use the heart beside the song title to add or remove a favorite, even while paused. On iPhone, open **Now Playing** first.\n- **Desktop context menus.** Right-click a song, queue entry, album, playlist or the current song in the player. You can also focus it and press **Shift + F10**. Try adding a song to a playlist or jumping to its album from the player.\n\n## Downloads\n\n- [Windows x64](https://github.com/emmsixx/unnamed-music-app/releases/download/v0.5.0-alpha.1/UnnamedMusic-0.5.0-build-16.1-windows-x86_64.exe) — Run the unsigned executable directly. Windows may show a SmartScreen warning.\n- [iPhone, iOS 17 or later](https://github.com/emmsixx/unnamed-music-app/releases/download/v0.5.0-alpha.1/UnnamedMusic-0.5.0-build-16.1-unsigned.ipa) — Sign the IPA with your own certificate in [Feather](https://github.com/claration/feather).\n- [macOS and Linux](https://github.com/emmsixx/unnamed-music-app/blob/v0.5.0-alpha.1/docs/building.md#desktop) — Build from source.\n\nBoth downloads are version **0.5.0**, [build 16.1](https://github.com/emmsixx/unnamed-music-app/actions/runs/53204853480). This build hasn't been tested on physical devices.\n\n[User guide](https://github.com/emmsixx/unnamed-music-app/blob/v0.5.0-alpha.1/docs/listening.md) · [Changes since the last alpha](https://github.com/emmsixx/unnamed-music-app/compare/v0.4.0-alpha.3...v0.5.0-alpha.1) · [SHA-256 checksums](https://github.com/emmsixx/unnamed-music-app/releases/download/v0.5.0-alpha.1/SHA256SUMS.txt) · [Source code (MPL 2.0)](https://github.com/emmsixx/unnamed-music-app/tree/f43ed76ec3dce7ff836e76b95ed4839b70c1007f) · [Third-party notices and dependency sources](https://github.com/emmsixx/unnamed-music-app/releases/download/v0.5.0-alpha.1/UnnamedMusic-0.5.0-alpha.1-notices.zip)",
+          "buildVersion": "16.1",
+          "marketingVersion": "0.5.0-alpha.1",
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.4.0",
           "date": "2026-12-31T03:37:27Z",
           "downloadURL": "https://github.com/emmsixx/unnamed-music-app/releases/download/v0.4.0-alpha.3/UnnamedMusic-0.4.0-build-15.1-unsigned.ipa",
